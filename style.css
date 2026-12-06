@@ -118,6 +118,11 @@ textarea:focus-visible,
   outline-offset: 3px;
 }
 
+h1[tabindex="-1"]:focus,
+h1[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
