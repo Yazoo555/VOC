@@ -5,22 +5,68 @@
 (function () {
   'use strict';
 
-  /* Navigation */
+  /* Navigation & Routing */
   var currentPage = 'home';
 
-  var validPages = ['home', 'about', 'services', 'exams', 'glasses', 'lenses', 'gallery', 'faq', 'contact'];
+  var validPages = ['home', 'about', 'services', 'eyewear', 'contact-lenses', 'faq', 'contact'];
+  var routeAliases = {
+    '': 'home',
+    glasses: 'eyewear',
+    lenses: 'contact-lenses'
+  };
 
-  window.navigate = function (page, skipHash) {
+  function parseRoute(rawHash) {
+    var cleaned = (rawHash || '').replace(/^#\/?/, '');
+    var querySplit = cleaned.split('?');
+    var pathPart = querySplit[0] || '';
+    var queryPart = querySplit[1] || '';
+
+    var segments = pathPart.split('/').filter(Boolean);
+    var rawPage = (segments[0] || '').toLowerCase();
+    var page = routeAliases[rawPage] || rawPage || 'home';
+    var sectionId = segments[1] || null;
+
+    if (validPages.indexOf(page) === -1) {
+      page = 'home';
+      sectionId = null;
+    }
+
+    var params = {};
+    if (queryPart) {
+      queryPart.split('&').forEach(function (pair) {
+        var kv = pair.split('=');
+        if (kv[0]) {
+          params[decodeURIComponent(kv[0])] = decodeURIComponent((kv[1] || '').replace(/\+/g, ' '));
+        }
+      });
+    }
+
+    return { page: page, sectionId: sectionId, params: params };
+  }
+
+  function buildHash(page, sectionId, params) {
+    var hash = '#' + page;
+    if (sectionId) hash += '/' + sectionId;
+    if (params && params.service) {
+      hash += '?service=' + encodeURIComponent(params.service);
+    }
+    return hash;
+  }
+
+  window.navigate = function (page, skipHash, sectionId, params) {
+    page = routeAliases[page] || page;
+    if (validPages.indexOf(page) === -1) page = 'home';
+
     document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
     var target = document.getElementById(page);
     if (target) target.classList.add('active');
 
-    document.querySelectorAll('.nav-links a').forEach(function (a) {
+    document.querySelectorAll('.nav-links a[data-page]').forEach(function (a) {
       a.classList.toggle('active', a.dataset.page === page);
     });
 
     // Update mobile nav active state
-    document.querySelectorAll('.mobile-nav a').forEach(function (a) {
+    document.querySelectorAll('.mobile-nav a[data-page]').forEach(function (a) {
       a.classList.toggle('active', a.dataset.page === page);
     });
 
@@ -29,38 +75,65 @@
     // Update page meta tags for SEO (title, description, canonical, OG, Twitter)
     updatePageMeta(page);
 
-    // Update URL hash without triggering a scroll or duplicate navigation
-    if (!skipHash && location.hash !== '#' + page) {
-      location.hash = page;
+    // Update URL hash without triggering duplicate hashchange navigation
+    var targetHash = buildHash(page, sectionId, params);
+    if (!skipHash && location.hash !== targetHash) {
+      history.pushState(null, '', targetHash);
     }
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Pre-select service on contact page when navigated from a contextual CTA
+    if (page === 'contact' && params && params.service) {
+      var serviceSelect = document.getElementById('contact-service');
+      if (serviceSelect) {
+        for (var i = 0; i < serviceSelect.options.length; i++) {
+          if (serviceSelect.options[i].text === params.service || serviceSelect.options[i].value === params.service) {
+            serviceSelect.selectedIndex = i;
+            break;
+          }
+        }
+      }
+    }
+
+    if (sectionId) {
+      setTimeout(function () {
+        var sec = document.getElementById(sectionId);
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
     setTimeout(checkReveal, 200);
 
     // Refresh map when navigating to contact page
     if (page === 'contact') {
-      setTimeout(refreshMap, 400);
+      requestAnimationFrame(refreshMap);
     }
-
-    // Inject shared footer into sub-pages
-    var homeFooter = document.querySelector('#home footer');
-    if (!homeFooter) return;
-    validPages.forEach(function (pg) {
-      if (pg === 'home') return;
-      var ft = document.getElementById(pg + '-footer');
-      if (ft && !ft.innerHTML.trim()) ft.innerHTML = homeFooter.outerHTML;
-    });
   };
 
   /* Handle browser back/forward buttons and initial page load */
   function navigateFromHash() {
-    var hash = location.hash.replace('#', '') || 'home';
-    if (validPages.indexOf(hash) !== -1 && hash !== currentPage) {
-      navigate(hash, true);
-    }
+    var route = parseRoute(location.hash);
+    navigate(route.page, true, route.sectionId, route.params);
   }
 
   window.addEventListener('hashchange', navigateFromHash);
+  window.addEventListener('popstate', navigateFromHash);
+
+  /* Delegated handler for all internal hash links */
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    var href = link.getAttribute('href');
+    if (!href || href === '#') return;
+
+    e.preventDefault();
+    var route = parseRoute(href);
+    navigate(route.page, false, route.sectionId, route.params);
+    if (link.closest('.mobile-nav')) {
+      window.closeMobileNav();
+    }
+  });
 
   /* Page-specific meta data for SEO */
   var pageMeta = {
@@ -76,21 +149,13 @@
       title: 'Our Services | Vision Optical Center | Eye Care in Madhyapur Thimi, Bhaktapur',
       desc: 'Comprehensive eye care services in Madhyapur Thimi, Bhaktapur \u2014 eye exams, vision testing, prescription glasses, progressive lenses, contact lenses and styling.'
     },
-    exams: {
-      title: 'Eye Examinations | Vision Optical Center | Madhyapur Thimi, Bhaktapur',
-      desc: 'Thorough eye examinations in Bhaktapur \u2014 visual acuity testing, refractive assessment, ocular health screening and personalized care plans.'
+    eyewear: {
+      title: 'Eyewear & Lenses | Vision Optical Center | Madhyapur Thimi',
+      desc: 'Premium prescription glasses, progressive lenses, blue light and UV protection, and curated frame collections in Madhyapur Thimi.'
     },
-    glasses: {
-      title: 'Prescription Glasses & Lenses | Vision Optical Center | Madhyapur Thimi',
-      desc: 'Premium prescription glasses, progressive lenses, blue light and UV protection in Madhyapur Thimi. Expert frame styling for every face shape.'
-    },
-    lenses: {
+    'contact-lenses': {
       title: 'Contact Lenses | Vision Optical Center | Madhyapur Thimi, Bhaktapur',
       desc: 'Professional contact lens fitting in Bhaktapur \u2014 daily, monthly, toric and multifocal options. Comfort and clarity at Vision Optical Center.'
-    },
-    gallery: {
-      title: 'Gallery | Vision Optical Center | Madhyapur Thimi, Bhaktapur',
-      desc: 'See our Madhyapur Thimi clinic, eye exam facilities, premium eyewear collections, frames and contact lens solutions at Vision Optical Center.'
     },
     faq: {
       title: 'FAQ | Vision Optical Center | Eye Care in Madhyapur Thimi, Bhaktapur',
@@ -220,28 +285,6 @@
     }
   };
 
-  /* Gallery Filter */
-  window.filterGallery = function (category, btn) {
-    document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
-    if (btn) btn.classList.add('active');
-
-    document.querySelectorAll('.gallery-item').forEach(function (item) {
-      var match = category === 'all' || item.dataset.cat === category;
-      if (match) {
-        item.style.display = '';
-        item.style.opacity = '0';
-        setTimeout(function () {
-          item.style.transition = 'opacity 0.4s ease';
-          item.style.opacity = '1';
-        }, 50);
-      } else {
-        item.style.transition = 'opacity 0.3s ease';
-        item.style.opacity = '0';
-        setTimeout(function () { item.style.display = 'none'; }, 300);
-      }
-    });
-  };
-
   /* Contact Form */
   window.handleFormSubmit = function (e) {
     e.preventDefault();
@@ -280,28 +323,57 @@
   /* Initialize Map with Leaflet */
   var mapInstance = null;
   var mapInitialized = false;
+  var mapLeafletRetry = null;
 
   function initMap() {
     var mapContainer = document.getElementById('map');
-    if (mapInitialized || !mapContainer || typeof L === 'undefined') return;
+    if (mapInitialized || !mapContainer) return false;
+
+    // Leaflet may still be loading; wait for it instead of failing silently.
+    if (typeof L === 'undefined') {
+      if (!mapLeafletRetry) {
+        mapLeafletRetry = setTimeout(function () {
+          mapLeafletRetry = null;
+          initMap();
+        }, 400);
+      }
+      return false;
+    }
+
+    // Never create the map while the contact page is hidden (display:none):
+    // Leaflet would measure a 0x0 container and misplace the tiles afterwards.
+    if (!mapContainer.offsetWidth || !mapContainer.offsetHeight) return false;
 
     mapInitialized = true;
 
     // Vision Optical Center coordinates
-    var lat = 27.6838284;
-    var lng = 85.3878188;
+    var lat = 27.68427876747787;
+    var lng = 85.38776157055217;
 
-    mapInstance = L.map('map', {
+    mapInstance = L.map(mapContainer, {
       center: [lat, lng],
       zoom: 17,
       scrollWheelZoom: false,
       zoomControl: true
     });
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    var osmUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+    var osmFallbackUrl = 'https://tile.openstreetmap.de/{z}/{x}/{y}.png';
+    var isFileProtocol = window.location.protocol === 'file:';
+
+    var tileLayer = L.tileLayer(isFileProtocol ? osmFallbackUrl : osmUrl, {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       maxZoom: 19
     }).addTo(mapInstance);
+
+    if (!isFileProtocol) {
+      var switchedToFallback = false;
+      tileLayer.on('tileerror', function () {
+        if (switchedToFallback) return;
+        switchedToFallback = true;
+        tileLayer.setUrl(osmFallbackUrl);
+      });
+    }
 
     // Custom marker
     var markerIcon = L.divIcon({
@@ -312,34 +384,61 @@
       popupAnchor: [0, -48]
     });
 
+    var osmDirectionsUrl = 'https://www.openstreetmap.org/?mlat=' + lat + '&mlon=' + lng + '#map=18/' + lat + '/' + lng;
     L.marker([lat, lng], { icon: markerIcon })
       .addTo(mapInstance)
-      .bindPopup('<strong>Vision Optical Center</strong><br>Madhyapur Thimi, Bhaktapur, Nepal')
+      .bindPopup(
+        '<strong>Vision Optical Center</strong><br>Madhyapur Thimi, Bhaktapur, Nepal<br>' +
+        '<a href="' + osmDirectionsUrl + '" target="_blank" rel="noopener noreferrer" style="color:#1A1A1A;text-decoration:underline;font-weight:500;">View on Map →</a>'
+      )
       .openPopup();
 
     // Enable scroll after first interaction
     mapInstance.once('click', function () { mapInstance.scrollWheelZoom.enable(); });
+
+    // Recalculate once the browser has settled the visible layout.
+    setTimeout(function () { if (mapInstance) mapInstance.invalidateSize(); }, 150);
+    return true;
   }
 
-  // Refresh map when contact page is shown (handles display:none sizing)
+  // Create or refresh the map when the contact page becomes visible.
   function refreshMap() {
-    if (mapInstance) {
-      setTimeout(function () { mapInstance.invalidateSize(); }, 300);
-    } else {
-      initMap();
+    var mapContainer = document.getElementById('map');
+    if (!mapContainer) return;
+
+    if (mapInitialized) {
+      if (mapInstance) {
+        setTimeout(function () { mapInstance.invalidateSize(); }, 300);
+      }
+      return;
+    }
+
+    if (initMap()) {
+      refreshMap._attempts = 0;
+      return;
+    }
+
+    // The container may not be laid out yet or Leaflet is still loading.
+    // Retry a bounded number of times so we don't loop forever.
+    refreshMap._attempts = (refreshMap._attempts || 0) + 1;
+    if (refreshMap._attempts < 15) {
+      setTimeout(refreshMap, 200);
     }
   }
+
+  // Keep the map correct when the viewport (and grid column) changes size.
+  var mapResizeTimer = null;
+  window.addEventListener('resize', function () {
+    if (!mapInstance) return;
+    clearTimeout(mapResizeTimer);
+    mapResizeTimer = setTimeout(function () { mapInstance.invalidateSize(); }, 200);
+  });
 
   // Restore page from URL hash on initial load
   navigateFromHash();
 
-  // Initialize map when either Leaflet loads or DOM is ready
-  if (document.readyState === 'complete') {
-    initMap();
-  } else {
-    window.addEventListener('load', initMap);
-  }
-  // Also try after a delay if Leaflet hasn't loaded yet
-  setTimeout(initMap, 2000);
+  // Only initialize now if the contact page is already visible; otherwise the
+  // map is created lazily the first time the user opens the contact page.
+  initMap();
 
 })();

@@ -1,0 +1,421 @@
+================================================================================
+VISION OPTICAL CENTER — FRONTEND UI & DESIGN SYSTEM AUDIT (UI.txt)
+Source files inspected: index.html, style.css, script.js
+================================================================================
+
+NOTE ON ARCHITECTURE:
+- Framework: Vanilla HTML5 + CSS3 + Vanilla JS (no Tailwind CSS, no CSS-in-JS).
+- Global tokens are defined in `:root` in `style.css` (lines 14–37).
+- Local overrides exist in two places:
+  (a) Inline `style="..."` attributes in `index.html`
+  (b) Media-query overrides in `style.css` (`1024px`, `768px`, `480px`)
+
+
+================================================================================
+1. SPACING AND LAYOUT
+================================================================================
+
+1.1 Global Layout & Spacing Tokens (`style.css` `:root`)
+--------------------------------------------------------------------------------
+  --max-width:           1200px
+  --section-gap:         140px    (desktop default)
+  --section-gap-tablet:  100px    (defined in :root, NOTE: never referenced in @media)
+  --section-gap-mobile:  80px     (applied to --section-gap at <= 768px)
+  --side-pad:            48px     (desktop default)
+  --side-pad-mobile:     24px     (applied to --side-pad at <= 768px)
+
+1.2 Container & Section Spacing
+--------------------------------------------------------------------------------
+  .container:
+    - max-width: var(--max-width) (1200px)
+    - margin: 0 auto
+    - padding: 0 var(--side-pad) (0 48px desktop, 0 24px <= 768px)
+  .section:
+    - padding: var(--section-gap) 0 (140px 0 desktop, 60px 0 override at <= 768px)
+  .page-hero:
+    - padding: 160px 0 100px (desktop), 140px 0 60px (<= 768px)
+  .cta (bottom home CTA banner):
+    - padding: var(--section-gap) 0 (140px 0 desktop)
+  footer:
+    - padding: 72px 0 36px
+
+1.3 Inline Section Top-Padding Overrides (`index.html`)
+--------------------------------------------------------------------------------
+  - About page mission section:      style="padding-top:0"
+  - Services page `#services-list`:  style="padding-top:40px"
+  - Eyewear page `#lens-options`:    style="padding-top:0"
+  - Contact Lenses `#lens-types`:    style="padding-top:40px"
+  - FAQ page list section:           style="padding-top:20px"
+  - Contact page grid section:       style="padding-top:20px"
+
+1.4 Navigation Bar Spacing
+--------------------------------------------------------------------------------
+  .nav:
+    - height: 72px (fixed top: 0, left: 0, right: 0)
+    - padding: 0 var(--side-pad) (0 48px desktop, 0 24px <= 768px)
+  .nav-logo:         gap: 12px
+  .nav-links:        gap: 4px
+  .nav-links a:      padding: 8px 16px (<= 1024px: 8px 10px)
+  .nav-cta:          padding: 10px 24px (<= 1024px: 9px 18px)
+
+1.5 Hero Spacing (Home)
+--------------------------------------------------------------------------------
+  .hero:             min-height: 100vh
+  .hero-inner:       padding: 0 var(--side-pad); padding-top: 100px (<= 1024px: 120px)
+                     display: grid; grid-template-columns: 1fr 1fr; gap: 80px
+  .hero-label:       margin-bottom: 32px; gap: 8px
+  .hero-title:       margin-bottom: 28px
+  .hero-sub:         max-width: 480px; margin-bottom: 48px
+  .hero-btns:        display: flex; gap: 16px
+  .hero-stats-section: margin-top: -48px (<= 1024px: margin-top: 20px)
+  .hero-stats:       display: flex; gap: 24px (<= 768px: gap: 12px)
+  .scroll-indicator: bottom: 40px; gap: 8px; .scroll-line height: 48px
+
+1.6 Section Header & Content Spacing
+--------------------------------------------------------------------------------
+  .section-label:    margin-bottom: 20px
+  .section-title:    margin-bottom: 24px
+  .section-sub:      max-width: 560px (centered via margin: 0 auto inside .text-center)
+  .page-hero .section-sub: margin: 20px auto 0; max-width: 560px
+  .split:            grid-template-columns: 1fr 1fr; gap: 80px
+  .split-content:    padding: 20px 0
+  .split-content p:  margin-bottom: 20px
+  .features-list:    gap: 16px; margin-top: 32px
+  .inline-link:      margin-top: 28px; gap: 6px
+  .section-cta:      margin-top: 48px
+  .page-cta-bar:     margin-top: 64px; padding: 48px 32px; gap: 16px
+  .page-cta-actions: gap: 12px; margin-top: 8px
+
+
+================================================================================
+2. UI COMPONENTS AND BOXES
+================================================================================
+
+2.1 Navigation & Buttons
+--------------------------------------------------------------------------------
+  .nav-logo-mark:    32px x 32px, border-radius: 8px, bg: #1A1A1A, color: white
+  .btn:              padding: 16px 32px, border-radius: 100px, gap: 8px
+  .nav-cta:          padding: 10px 24px, border-radius: 100px
+  .mobile-nav:       width: min(85vw, 340px), fixed right drawer
+
+2.2 Hero Visual & Stats Cards
+--------------------------------------------------------------------------------
+  .hero-visual:      height: 560px, border-radius: 24px, overflow: hidden
+  .hero-stat:        flex: 1, max-width: 340px, padding: 48px 40px 44px,
+                     border-radius: 20px, bg: white, border: 1px solid #EAEAEA,
+                     box-shadow: 0 8px 32px rgba(0,0,0,0.06)
+                     (<= 768px: padding: 32px 28px 28px, min-width: 140px)
+  .hero-stat-icon:   72px x 72px (<= 768px: 60px x 60px), border-radius: 18px,
+                     margin: 0 auto 24px (<= 768px: 20px), border: 1px solid #EAEAEA
+
+2.3 Home Service Cards (`.services-grid` -> `.service-card`)
+--------------------------------------------------------------------------------
+  Grid:              3 columns (<= 1024px: 2 cols, <= 768px: 1 col), gap: 20px (<= 768px: 16px),
+                     margin-top: 56px (<= 768px: 40px)
+  .service-card:     padding: 56px 48px (<= 768px: 48px 36px), border-radius: 20px,
+                     bg: #FFFFFF, border: 1px solid #EAEAEA
+                     Hover: translateY(-6px), shadow: 0 16px 48px rgba(0,0,0,0.08),
+                     ::after border-color: #1A1A1A
+
+2.4 Split Visual & Feature Items (`.split` -> `.feature-item`)
+--------------------------------------------------------------------------------
+  .split-visual:     height: 520px, border-radius: 24px, overflow: hidden
+                     (hidden at <= 1024px)
+  .feature-item:     padding: 28px, gap: 20px, border-radius: 14px,
+                     border: 1px solid #EAEAEA
+  .feature-check:    28px x 28px, border-radius: 50%, bg: #2E7D5A, color: white
+
+2.5 Eyewear Collection Cards (`.eyewear-grid` -> `.eyewear-card`)
+--------------------------------------------------------------------------------
+  Grid:              3 columns (<= 1024px: 2 cols, <= 768px: 1 col), gap: 24px (<= 768px: 16px),
+                     margin-top: 64px (<= 768px: 40px)
+  .eyewear-card:     border-radius: 20px, border: 1px solid #EAEAEA, bg: #FFFFFF
+  .eyewear-img:      width: 100%, aspect-ratio: 4/3, object-fit: cover
+  .eyewear-info:     padding: 32px
+
+2.6 Testimonial Cards (`.testimonials-grid` -> `.testimonial-card`)
+--------------------------------------------------------------------------------
+  Grid:              3 columns (<= 1024px: 2 cols, <= 768px: 1 col), gap: 24px (<= 768px: 16px),
+                     margin-top: 56px (<= 768px: 40px)
+  .testimonial-card: padding: 48px 44px (<= 768px: 36px 32px), border-radius: 20px,
+                     bg: #FFFFFF, border: 1px solid #EAEAEA
+  .testimonial-avatar: 40px x 40px, border-radius: 50%
+                     (Inline override in index.html: background:#1A1A1A;color:white)
+
+2.7 About Page Cards (`.values-grid`, `.mission`)
+--------------------------------------------------------------------------------
+  .values-grid:      5 columns (<= 1024px: 3 cols, <= 768px: 2 cols, <= 480px: 1 col),
+                     gap: 16px (<= 768px: 12px), margin-top: 56px (<= 768px: 40px)
+  .value-card:       padding: 48px 28px 44px (<= 768px: 36px 22px 32px),
+                     border-radius: 18px, bg: #FFFFFF, border: 1px solid #EAEAEA
+  .value-icon:       72px x 72px, border-radius: 18px, margin: 0 auto 20px
+  .mission:          padding: 100px (<= 768px: 64px 32px), border-radius: 24px,
+                     margin-top: 80px, bg: #FFFFFF, border: 1px solid #EAEAEA
+
+2.8 Services Page Cards (`.services-page-grid` -> `.service-page-card`)
+--------------------------------------------------------------------------------
+  Grid:              2 columns (<= 1024px: 1 col), gap: 20px (<= 768px: 16px),
+                     margin-top: 56px (<= 768px: 40px)
+  .service-page-card: padding: 48px (<= 768px: 36px), gap: 28px (<= 768px: 20px),
+                     border-radius: 20px, bg: #FFFFFF, border: 1px solid #EAEAEA
+  .service-page-icon: 72px x 72px, border-radius: 16px
+
+2.9 Eyewear Page Lens Cards (`.lens-types` -> `.lens-card`)
+--------------------------------------------------------------------------------
+  Grid:              4 columns (<= 1024px: 2 cols, <= 480px: 1 col),
+                     gap: 16px (<= 768px: 12px), margin-top: 56px (<= 768px: 40px)
+  .lens-card:        padding: 48px 32px 44px (<= 768px: 28px 24px, <= 480px: 24px 20px),
+                     border-radius: 18px, bg: #FFFFFF, border: 1px solid #EAEAEA
+  .lens-icon:        72px x 72px (<= 768px: 60px, <= 480px: 52px), border-radius: 16px
+
+2.10 Contact Lenses Page (`.cl-types` -> `.cl-card`, `.timeline`)
+--------------------------------------------------------------------------------
+  .cl-types:         3 columns (<= 1024px: 1 col), gap: 20px (<= 768px: 16px),
+                     margin-top: 56px (<= 768px: 40px)
+  .cl-card:          padding: 56px 48px (<= 768px: 48px 36px), border-radius: 20px,
+                     bg: #FFFFFF, border: 1px solid #EAEAEA
+  .cl-icon:          80px x 80px (<= 768px: 72px), border-radius: 20px
+  .timeline:         margin-top: 56px (<= 768px: 40px)
+  .timeline-item:    gap: 32px, margin-bottom: 36px
+  .timeline-dot:     40px x 40px, border-radius: 50%, bg: #1A1A1A
+
+2.11 FAQ Accordion (`.faq-list` -> `.faq-item`)
+--------------------------------------------------------------------------------
+  .faq-list:         max-width: 800px, margin: 64px auto 0, gap: 12px
+  .faq-item:         border-radius: 12px, bg: #FFFFFF, border: 1px solid #EAEAEA
+  .faq-q:            padding: 28px 36px, gap: 20px
+  .faq-a-inner:      padding: 0 36px 28px
+
+2.12 Contact Page (`.contact-grid`, `.contact-info-card`, `.map-embed`, Form Card)
+--------------------------------------------------------------------------------
+  .contact-grid:     grid-template-columns: 1fr 1.3fr (<= 1024px: 1fr),
+                     gap: 60px (<= 768px: 40px), margin-top: 56px (<= 768px: 40px)
+  .contact-info-card: padding: 52px (<= 768px: 36px), border-radius: 20px,
+                     bg: #FFFFFF, border: 1px solid #EAEAEA
+  .contact-info-item: gap: 16px, margin-bottom: 28px
+  .contact-info-icon: 44px x 44px, border-radius: 12px
+  .map-embed:        height: 280px, margin-top: 40px, border-radius: 16px,
+                     border: 1px solid #EAEAEA
+  Form wrapper (inline style on `index.html` line 1095):
+                     background: var(--color-bg-alt), border: 1px solid var(--color-neutral),
+                     border-radius: 20px, padding: 52px
+  .form-input/.form-select/.form-textarea:
+                     padding: 14px 18px, border-radius: 10px, bg: #FAFAF8,
+                     border: 1px solid #EAEAEA
+  .form-textarea:    min-height: 120px
+
+2.13 Unused / Legacy Component Styles in `style.css`
+--------------------------------------------------------------------------------
+  `style.css` still contains unused CSS rules for removed/unused sections:
+  - `.tech-grid`, `.tech-card`, `.tech-icon` (lines 810–857)
+  - `.exam-steps`, `.exam-step`, `.exam-step-num` (lines 1372–1414)
+  - `.conditions-grid`, `.condition-card`, `.condition-icon` (lines 1417–1470)
+  - `.gallery-filters`, `.filter-btn`, `.gallery-grid`, `.gallery-item` (lines 1650–1740)
+  - `.nav-dropdown`, `.nav-dropdown-menu`, `.mobile-nav-sub` (lines 283–365, ~2050)
+
+
+================================================================================
+3. TYPOGRAPHY
+================================================================================
+
+3.1 Font Families & Loaded Weights
+--------------------------------------------------------------------------------
+  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif
+  Google Fonts loaded (`index.html` line 44): Inter weights 300, 400, 500, 600, 700
+
+3.2 Global Heading & Body Scale (`style.css` lines 110–136)
+--------------------------------------------------------------------------------
+  h1, h2, h3, h4:  font-weight: 700, line-height: 1.1, letter-spacing: -0.02em
+  h1:              font-size: clamp(48px, 6vw, 80px)
+  h2:              font-size: clamp(36px, 4vw, 56px)
+  h3:              font-size: clamp(20px, 2vw, 24px)
+  p:               font-size: 17px, line-height: 1.75, color: var(--color-text-muted)
+
+3.3 Component-Specific Typography
+--------------------------------------------------------------------------------
+  .hero-title:          clamp(52px, 6vw, 84px), weight 700, lh 1.05, ls -0.03em
+  .hero-sub:            18px, lh 1.8
+  .hero-label:          12px, weight 500, ls 0.15em, uppercase
+  .section-label:       11px, weight 600, ls 0.2em, uppercase
+  .section-sub:         18px, lh 1.75
+  .hero-stat .num:      48px (<= 1024px & <= 768px: 36px), weight 700, ls -0.03em
+  .hero-stat .label:    15px, weight 500, ls 0.02em
+  .nav-logo:            17px, weight 700, ls -0.01em
+  .nav-links a:         14px, weight 500 (active: 600; <= 1024px: 13.5px)
+  .btn:                 15px, weight 500
+  .service-number:      11px, weight 600, ls 0.15em, tnum
+  .service-title:       22px, weight 600, ls -0.01em
+  .service-desc:        16px, lh 1.75
+  .service-page-title:  22px, weight 600
+  .service-page-desc:   16px, lh 1.75
+  .eyewear-name:        18px, weight 600
+  .eyewear-detail:      15px
+  .lens-title:          18px (<= 768px: 16px), weight 600
+  .lens-desc:           15px (<= 768px: 14px), lh 1.65
+  .cl-title:            20px, weight 600
+  .cl-desc:             16px, lh 1.75
+  .testimonial-text:    16px, lh 1.85, italic
+  .faq-q:               17px, weight 500
+  .faq-a-inner:         16px, lh 1.8
+  .footer-heading:      11px, weight 600, ls 0.14em, uppercase
+  .footer-links a:      14px
+  .footer-bottom:       13px
+
+
+================================================================================
+4. COLORS AND VISUAL STYLING
+================================================================================
+
+4.1 Global Color Tokens (`style.css` `:root`)
+--------------------------------------------------------------------------------
+  --color-primary:       #1A1A1A   (deep charcoal/black)
+  --color-secondary:     #2F3A45   (slate charcoal — defined, rarely used)
+  --color-bg:            #FAFAF8   (warm off-white page background)
+  --color-bg-alt:        #FFFFFF   (pure white surface / alt sections / cards)
+  --color-neutral:       #EAEAEA   (default card/input/divider border)
+  --color-neutral-dark:  #D8D8D8   (scrollbar thumb / hover border)
+  --color-accent:        #6B7C8F   (cool slate blue-grey)
+  --color-accent-light:  #8FA8BF   (light slate blue-grey)
+  --color-success:       #2E7D5A   (checkmarks & form submit confirmation)
+  --color-text:          #1A1A1A   (primary body/heading ink)
+  --color-text-muted:    #6B7C8F   (secondary/paragraph text)
+  --color-text-light:    #9AABB8   (subtle labels/numbers)
+
+4.2 Hardcoded / Non-Token Colors
+--------------------------------------------------------------------------------
+  - Star ratings (`.testimonial-stars`): #D4A843 (gold)
+  - Nav glassmorphism (`.nav`): rgba(250, 250, 248, 0.9) / scrolled: 0.97
+  - Dark CTA banner (`.cta`): bg #1A1A1A, text rgba(255,255,255,0.6),
+    contact line rgba(255,255,255,0.4)
+  - Mobile overlay: rgba(0, 0, 0, 0.3)
+
+4.3 Elevation, Borders, Gradients & Transitions
+--------------------------------------------------------------------------------
+  - Standard card border: 1px solid var(--color-neutral) (#EAEAEA)
+  - Hover border: #1A1A1A or #D8D8D8
+  - Shadows:
+      .hero-stat:       0 8px 32px rgba(0,0,0,0.06) -> hover: 0 16px 48px rgba(0,0,0,0.1)
+      .service-card:    hover 0 16px 48px rgba(0,0,0,0.08)
+      .eyewear-card / .testimonial-card: hover 0 12px 40px rgba(0,0,0,0.06)
+      .lens-card / .value-card / .service-page-card: hover 0 12px 40px rgba(0,0,0,0.08)
+  - Easing tokens:
+      --ease-out:    cubic-bezier(0.16, 1, 0.3, 1)
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1)
+
+
+================================================================================
+5. RESPONSIVE DESIGN
+================================================================================
+
+5.1 Breakpoints in `style.css`
+--------------------------------------------------------------------------------
+  1. @media (max-width: 1024px)  (Tablet / Small Desktop)
+  2. @media (max-width: 768px)   (Mobile)
+  3. @media (max-width: 480px)   (Small Mobile)
+  4. @media (prefers-reduced-motion: reduce)
+
+5.2 Key Breakpoint Behavior
+--------------------------------------------------------------------------------
+  At <= 1024px:
+    - .nav-links a padding drops to 8px 10px (13.5px); .nav-cta to 9px 18px
+    - .hero-inner becomes 1fr; .hero-visual is hidden (display: none)
+    - .hero-stats-section margin-top changes from -48px to 20px
+    - .split becomes 1fr; .split-visual is hidden (display: none)
+    - .services-grid, .eyewear-grid, .testimonials-grid become 2 columns
+    - .values-grid becomes 3 columns; .lens-types becomes 2 columns
+    - .services-page-grid, .cl-types, .contact-grid become 1 column
+    - .footer-grid becomes 1fr 1fr (2x2)
+
+  At <= 768px:
+    - --section-gap overridden to 80px, --side-pad to 24px, .section padding to 60px 0
+    - .nav-links hidden; .hamburger displayed
+    - .services-grid, .eyewear-grid, .testimonials-grid, .cl-types, .footer-grid -> 1 col
+    - .values-grid, .lens-types -> 2 cols
+    - .page-hero padding drops to 140px 0 60px
+    - Card paddings reduced across .service-card (48px 36px), .service-page-card (36px),
+      .cl-card (48px 36px), .contact-info-card (36px), .mission (64px 32px), .lens-card (28px 24px)
+
+  At <= 480px:
+    - .hero-btns stacks vertically with 100% width buttons
+    - .values-grid, .lens-types -> 1 column
+    - .lens-card padding drops to 24px 20px; .lens-icon to 52px x 52px
+
+
+================================================================================
+6. PAGE-BY-PAGE UI ANALYSIS
+================================================================================
+
+  1. HOME (`#home`):
+     - Hero (`min-height: 100vh`, 2-col 1fr/1fr, 560px image)
+     - Overlapping Stats Bar (`margin-top: -48px`, 3 cards up to 340px wide)
+     - Services Grid (6 cards, 3x2 grid, 56px 48px padding)
+     - Why Choose Us (`.section--alt`, 50/50 split with 520px image + 4 `.feature-item`s)
+     - Eyewear Collection (3 image cards, 4:3 aspect ratio + `.section-cta` button)
+     - Testimonials (`.section--alt`, 3 cards, long review text in card 1 vs shorter 2 & 3)
+     - Dark CTA Banner (`.cta`, `#1A1A1A` background, 140px vertical padding)
+
+  2. ABOUT (`#about`):
+     - `.page-hero` (160px top, 100px bottom)
+     - Mission Split (`padding-top:0` inline override, 50/50 image + 2 paragraphs)
+     - Values Grid (`.section--alt`, 5-column row of `.value-card`s)
+     - Vision Mission Box (`.mission` card with `padding: 100px` and `margin-top: 80px`)
+
+  3. SERVICES (`#services`):
+     - `.page-hero`
+     - 2x3 `.services-page-grid` (`padding-top:40px` inline override, `padding: 48px` cards)
+     - `.page-cta-bar` at bottom (`margin-top: 64px`, `padding: 48px 32px`)
+
+  4. EYEWEAR (`#eyewear`):
+     - `.page-hero`
+     - `#lens-options` (`padding-top:0` inline override, 4-col `.lens-types` grid)
+     - `#collections` (`.section--alt`, 3-col `.eyewear-grid` + `.page-cta-bar`)
+
+  5. CONTACT LENSES (`#contact-lenses`):
+     - `.page-hero`
+     - `#lens-types` (`padding-top:40px` inline override, 3-col `.cl-types` grid)
+     - `#lens-care` (`.section--alt`, 5-step vertical `.timeline` + `.page-cta-bar`)
+
+  6. FAQ (`#faq`):
+     - `.page-hero`
+     - 7 accordion items (`padding-top:20px` inline override, `max-width: 800px`)
+     - `.page-cta-bar` at bottom
+
+  7. CONTACT (`#contact`):
+     - `.page-hero`
+     - `.contact-grid` (`1fr 1.3fr`, `padding-top:20px` inline override):
+       Left: `.contact-info-card` (`padding: 52px`) + `#map` (`height: 280px`, `margin-top: 40px`)
+       Right: Inline-styled form card (`padding: 52px`, `border-radius: 20px`)
+
+  SHARED FOOTER (`<footer>`):
+     - 4-column `.footer-grid` (`1.8fr 1fr 1fr 1.4fr`, `padding: 72px 0 36px`) + `.footer-bottom`
+
+
+================================================================================
+7. DESIGN INCONSISTENCIES & OPTIMIZATION OPPORTUNITIES
+================================================================================
+
+1. Excessive Vertical Spacing & Hero/Section Padding:
+   - `--section-gap: 140px` combined with `.page-hero` (`160px 0 100px`) creates huge vertical gaps (up to 240px between hero text and content), which had to be patched via 6 different inline `style="padding-top:0|20px|40px"` overrides in `index.html`.
+   - `--section-gap-tablet: 100px` is defined in `:root` but never applied at `<= 1024px`.
+
+2. Oversized Card Paddings & Heights:
+   - Desktop card paddings vary inconsistently without a spacing scale:
+     `48px` (`.service-page-card`), `52px` (`.contact-info-card`, form card), `56px 48px` (`.service-card`, `.cl-card`), `100px` (`.mission`).
+   - `.hero-visual` (560px) and `.split-visual` (520px) are tall fixed-height boxes that are completely hidden (`display: none`) at `<= 1024px` instead of scaling gracefully.
+   - `.mission` has `margin-top: 80px` inside a `.section` that already has `140px` top padding (220px total top gap).
+
+3. Inconsistent Border Radii:
+   - Cards use a mix of `12px` (`.faq-item`), `14px` (`.feature-item`), `16px` (`.map-embed`), `18px` (`.value-card`, `.lens-card`), `20px` (`.service-card`, `.eyewear-card`, `.testimonial-card`, `.cl-card`, `.contact-info-card`, `.page-cta-bar`), and `24px` (`.hero-visual`, `.split-visual`, `.mission`).
+
+4. Inline Styles Instead of CSS Classes (`index.html`):
+   - The Contact form card (`index.html` line 1095–1098) is styled entirely with inline `style="..."` attributes instead of a `.contact-form-card` class.
+   - Testimonial avatars, CTA button inversion, and 6 section `padding-top` overrides rely on inline styles.
+
+5. Dead / Unused CSS Bloat (`style.css`):
+   - `.tech-*`, `.exam-step*`, `.condition-*`, `.gallery-*`, `.nav-dropdown*`, and `.mobile-nav-sub` remain in `style.css` (~200+ lines) even though those HTML elements no longer exist.
+
+6. Responsive & Visual Balance Issues:
+   - At `<= 1024px`, `.hero-visual` and `.split-visual` disappear completely, removing all imagery from those sections on tablets.
+   - On Home Testimonials, Card 1 (Prabesh Tamang) is ~100 words while Cards 2 and 3 are ~45 words, creating uneven card heights/density.
+   - On Home Hero, `.scroll-indicator` sits at `bottom: 40px` while `.hero-stats-section` has `margin-top: -48px`, risking overlap on shorter laptop viewports (e.g. 768px–820px height).
