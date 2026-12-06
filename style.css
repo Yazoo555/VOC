@@ -1228,7 +1228,6 @@ footer {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--grid-gap);
-  margin-top: var(--header-to-content);
   align-items: stretch;
 }
 
@@ -1344,7 +1343,6 @@ footer {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--grid-gap);
-  margin-top: var(--header-to-content);
   align-items: stretch;
 }
 
@@ -1839,6 +1837,10 @@ footer {
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+.reveal[id] {
+  scroll-margin-top: var(--space-5);
 }
 
 /* 29. Divider */
