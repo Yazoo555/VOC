@@ -15,16 +15,16 @@
   <meta name="theme-color" content="#FAFAF8">
 
   <!-- Canonical URL -->
-  <link rel="canonical" href="https://visionopticalcenter.com/">
+  <link rel="canonical" href="https://visionopticalcenter.vercel.app/">
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://visionopticalcenter.com/">
+  <meta property="og:url" content="https://visionopticalcenter.vercel.app/">
   <meta property="og:site_name" content="Vision Optical Center">
   <meta property="og:title" content="Vision Optical Center | Premium Eye Care in Madhyapur Thimi, Bhaktapur">
   <meta property="og:description"
     content="Professional eye examinations, prescription glasses, progressive lenses, contact lenses and comprehensive eye care services in Madhyapur Thimi, Bhaktapur.">
-  <meta property="og:image" content="https://visionopticalcenter.com/Image2.jpg">
+  <meta property="og:image" content="https://visionopticalcenter.vercel.app/Image2.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt"
@@ -36,15 +36,15 @@
   <meta name="twitter:title" content="Vision Optical Center | Premium Eye Care in Madhyapur Thimi, Bhaktapur">
   <meta name="twitter:description"
     content="Professional eye examinations, prescription glasses, progressive lenses, contact lenses and comprehensive eye care services in Madhyapur Thimi, Bhaktapur.">
-  <meta name="twitter:image" content="https://visionopticalcenter.com/Image2.jpg">
+  <meta name="twitter:image" content="https://visionopticalcenter.vercel.app/Image2.jpg">
   <meta name="twitter:image:alt"
     content="Professional eye examination at Vision Optical Center in Madhyapur Thimi, Bhaktapur">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
 
   <!-- Structured Data / JSON-LD -->
   <script type="application/ld+json">
@@ -54,13 +54,13 @@
     "name": "Vision Optical Center",
     "alternateName": "Vision Optical Center Madhyapur Thimi",
     "description": "Professional eye examinations, prescription glasses, progressive lenses, contact lenses and comprehensive eye care services in Madhyapur Thimi, Bhaktapur, Nepal.",
-    "url": "https://visionopticalcenter.com",
+    "url": "https://visionopticalcenter.vercel.app",
     "telephone": "+9779860479291",
     "email": "visionoptical002@gmail.com",
     "foundingDate": "2016",
     "areaServed": ["Madhyapur Thimi", "Bhaktapur", "Nepal"],
     "priceRange": "$$",
-    "image": "https://visionopticalcenter.com/Image2.jpg",
+    "image": "https://visionopticalcenter.vercel.app/Image2.jpg",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Madhyapur Thimi",
@@ -102,21 +102,23 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="route-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Navigation -->
   <nav class="nav" id="mainNav" role="navigation" aria-label="Main navigation">
-    <a href="#home" class="nav-logo" aria-label="Vision Optical Center - Home">
+    <a href="/" class="nav-logo" aria-label="Vision Optical Center - Home">
       <div class="nav-logo-mark" aria-hidden="true">V</div>
       <span>Vision Optical</span>
     </a>
     <div class="nav-links">
-      <a href="#home" class="active" data-page="home">Home</a>
-      <a href="#services" data-page="services">Services</a>
-      <a href="#eyewear" data-page="eyewear">Eyewear</a>
-      <a href="#contact-lenses" data-page="contact-lenses">Contact Lenses</a>
-      <a href="#about" data-page="about">About</a>
-      <a href="#faq" data-page="faq">FAQ</a>
-      <a href="#contact" data-page="contact" class="nav-cta">Book Now</a>
+      <a href="/" class="active" data-page="home" aria-current="page">Home</a>
+      <a href="/services" data-page="services">Services</a>
+      <a href="/eyewear" data-page="eyewear">Eyewear</a>
+      <a href="/contact-lenses" data-page="contact-lenses">Contact Lenses</a>
+      <a href="/about" data-page="about">About</a>
+      <a href="/faq" data-page="faq">FAQ</a>
+      <a href="/contact?service=eye-examination" data-page="contact" class="nav-cta">Book Now</a>
     </div>
     <button class="hamburger" onclick="toggleMobileNav()" aria-label="Open navigation menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -129,16 +131,16 @@
   <!-- Mobile Navigation -->
   <div class="mobile-nav" id="mobileNav" role="dialog" aria-label="Mobile navigation">
     <button class="mobile-close" onclick="closeMobileNav()" aria-label="Close navigation menu">✕</button>
-    <a href="#home" data-page="home" class="active">Home</a>
-    <a href="#services" data-page="services">Services</a>
-    <a href="#eyewear" data-page="eyewear">Eyewear</a>
-    <a href="#contact-lenses" data-page="contact-lenses">Contact Lenses</a>
-    <a href="#about" data-page="about">About</a>
-    <a href="#faq" data-page="faq">FAQ</a>
-    <a href="#contact" data-page="contact">Book Now</a>
+    <a href="/" data-page="home" class="active">Home</a>
+    <a href="/services" data-page="services">Services</a>
+    <a href="/eyewear" data-page="eyewear">Eyewear</a>
+    <a href="/contact-lenses" data-page="contact-lenses">Contact Lenses</a>
+    <a href="/about" data-page="about">About</a>
+    <a href="/faq" data-page="faq">FAQ</a>
+    <a href="/contact?service=eye-examination" data-page="contact">Book Now</a>
   </div>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
   <!-- ==================== HOME PAGE ==================== -->
   <div id="home" class="page active">
 
@@ -147,17 +149,17 @@
       <div class="hero-inner">
         <div>
           <div class="hero-label">Madhyapur Thimi, Bhaktapur — Nepal</div>
-          <h1 class="hero-title">Precision Eye Care, Crafted for You</h1>
+          <h1 class="hero-title" tabindex="-1">Precision Eye Care, Crafted for You</h1>
           <p class="hero-sub">Professional eye examinations, premium eyewear, and complete vision care — delivered with
             precision and care in the heart of Bhaktapur.</p>
           <div class="hero-btns">
-            <a href="#contact" class="btn btn-primary">Book an Appointment <span
+            <a href="/contact?service=eye-examination" class="btn btn-primary">Book an Appointment <span
                 class="btn-arrow">→</span></a>
-            <a href="#services" class="btn btn-secondary">Explore Services</a>
+            <a href="/services" class="btn btn-secondary">Explore Services</a>
           </div>
         </div>
         <div class="hero-visual" aria-hidden="true">
-          <img src="Image2.jpg" alt="Precision eye care at Vision Optical Center" class="hero-img"
+          <img src="/Image2.jpg" alt="Precision eye care at Vision Optical Center" class="hero-img"
             loading="eager">
         </div>
       </div>
@@ -216,39 +218,39 @@
             under one roof.</p>
         </div>
         <div class="services-grid">
-          <a href="#services/eye-exams" class="service-card reveal">
+          <a href="/services#eye-exams" class="service-card reveal">
             <div class="service-number">01</div>
             <h3 class="service-title">Comprehensive Eye Exam</h3>
             <p class="service-desc">Thorough assessment of your eye health and visual function using advanced diagnostic
               equipment.</p>
             <span class="service-link">Learn more <span>→</span></span>
           </a>
-          <a href="#services/vision-testing" class="service-card reveal">
+          <a href="/services#vision-testing" class="service-card reveal">
             <div class="service-number">02</div>
             <h3 class="service-title">Vision Testing</h3>
             <p class="service-desc">Precise refraction testing to determine your exact prescription for optimal visual
               clarity.</p>
             <span class="service-link">Learn more <span>→</span></span>
           </a>
-          <a href="#eyewear/single-vision" class="service-card reveal">
+          <a href="/eyewear#single-vision" class="service-card reveal">
             <div class="service-number">03</div>
             <h3 class="service-title">Prescription Glasses</h3>
             <p class="service-desc">Custom-crafted eyeglasses with premium lenses and a curated selection of frames.</p>
             <span class="service-link">Learn more <span>→</span></span>
           </a>
-          <a href="#eyewear/progressive" class="service-card reveal">
+          <a href="/eyewear#progressive" class="service-card reveal">
             <div class="service-number">04</div>
             <h3 class="service-title">Progressive Lenses</h3>
             <p class="service-desc">Advanced multifocal lenses providing seamless vision at every distance.</p>
             <span class="service-link">Learn more <span>→</span></span>
           </a>
-          <a href="#contact-lenses" class="service-card reveal">
+          <a href="/contact-lenses" class="service-card reveal">
             <div class="service-number">05</div>
             <h3 class="service-title">Contact Lenses</h3>
             <p class="service-desc">Daily, monthly and specialty lenses fitted for comfort and visual precision.</p>
             <span class="service-link">Learn more <span>→</span></span>
           </a>
-          <a href="#services/eyewear-consultation" class="service-card reveal">
+          <a href="/services#eyewear-consultation" class="service-card reveal">
             <div class="service-number">06</div>
             <h3 class="service-title">Frame Consultation</h3>
             <p class="service-desc">Expert styling guidance to find frames that complement your face and lifestyle.</p>
@@ -263,7 +265,7 @@
       <div class="container">
         <div class="split">
           <div class="split-visual reveal">
-            <img src="Image1.jpg" alt="Vision Optical Center clinic" loading="lazy">
+            <img src="/Image1.jpg" alt="Vision Optical Center clinic" loading="lazy">
           </div>
           <div class="split-content">
             <span class="section-label reveal">Why Choose Us</span>
@@ -300,7 +302,7 @@
                 </div>
               </div>
             </div>
-            <a href="#about" class="inline-link reveal">Learn more about our clinic <span>→</span></a>
+            <a href="/about" class="inline-link reveal">Learn more about our clinic <span>→</span></a>
           </div>
         </div>
       </div>
@@ -315,8 +317,8 @@
           <p class="section-sub">A curated selection of premium frames from world-renowned eyewear designers.</p>
         </div>
         <div class="eyewear-grid">
-          <a href="#eyewear/classic-collection" class="eyewear-card reveal">
-            <img src="images/eyewear-display.jpg" alt="Premium eyewear collection display" class="eyewear-img"
+          <a href="/eyewear#classic-collection" class="eyewear-card reveal">
+            <img src="/images/eyewear-display.jpg" alt="Premium eyewear collection display" class="eyewear-img"
               loading="lazy">
             <div class="eyewear-info">
               <div class="eyewear-name">Classic Collection</div>
@@ -324,16 +326,16 @@
               <span class="eyewear-link">Explore collection <span>→</span></span>
             </div>
           </a>
-          <a href="#eyewear/designer-frames" class="eyewear-card reveal">
-            <img src="images/premium-frames.jpg" alt="Premium designer frames" class="eyewear-img" loading="lazy">
+          <a href="/eyewear#designer-frames" class="eyewear-card reveal">
+            <img src="/images/premium-frames.jpg" alt="Premium designer frames" class="eyewear-img" loading="lazy">
             <div class="eyewear-info">
               <div class="eyewear-name">Designer Frames</div>
               <div class="eyewear-detail">Statement pieces from luxury brands</div>
               <span class="eyewear-link">Explore collection <span>→</span></span>
             </div>
           </a>
-          <a href="#eyewear/sports-active" class="eyewear-card reveal">
-            <img src="images/frame-collection.jpg" alt="Frame collection display" class="eyewear-img" loading="lazy">
+          <a href="/eyewear#sports-active" class="eyewear-card reveal">
+            <img src="/images/frame-collection.jpg" alt="Frame collection display" class="eyewear-img" loading="lazy">
             <div class="eyewear-info">
               <div class="eyewear-name">Sports &amp; Active</div>
               <div class="eyewear-detail">Durable frames for an active lifestyle</div>
@@ -342,7 +344,7 @@
           </a>
         </div>
         <div class="section-cta reveal">
-          <a href="#eyewear" class="btn btn-secondary">View All Eyewear &amp; Lenses <span class="btn-arrow">→</span></a>
+          <a href="/eyewear" class="btn btn-secondary">View All Eyewear &amp; Lenses <span class="btn-arrow">→</span></a>
         </div>
       </div>
     </section>
@@ -416,7 +418,7 @@
         <span class="section-label">Get Started Today</span>
         <h2 class="section-title">See the World<br>More Clearly</h2>
         <p>Book your comprehensive eye examination today — walk-ins welcome.</p>
-        <a href="#contact?service=Eye+Examination" class="btn btn-primary">Book
+        <a href="/contact?service=eye-examination" class="btn btn-primary">Book
           Appointment <span class="btn-arrow">→</span></a>
         <div class="cta-contact">986-0479291 · visionoptical002@gmail.com</div>
       </div>
@@ -428,7 +430,7 @@
     <section class="page-hero">
       <div class="container">
         <span class="section-label">Our Story</span>
-        <h1 class="section-title">Dedicated To<br>Better Vision</h1>
+        <h1 class="section-title" tabindex="-1">Dedicated To<br>Better Vision</h1>
         <p class="section-sub">Serving the Bhaktapur community with expert eye care, quality optical solutions and a
           genuine commitment to your visual well-being.</p>
       </div>
@@ -437,7 +439,7 @@
       <div class="container">
         <div class="split">
           <div class="split-visual reveal">
-            <img src="images/diagnostic-room.jpg" alt="Vision Optical Center diagnostic equipment" loading="lazy">
+            <img src="/images/diagnostic-room.jpg" alt="Vision Optical Center diagnostic equipment" loading="lazy">
           </div>
           <div class="split-content">
             <span class="section-label reveal">Our Mission</span>
@@ -523,8 +525,8 @@
           <p>We envision a Bhaktapur where every resident has access to
             expert eye care, quality eyewear, and the knowledge to protect their vision for life.</p>
           <div class="page-cta-actions">
-            <a href="#contact" class="btn btn-primary">Book a Consultation <span class="btn-arrow">→</span></a>
-            <a href="#services" class="btn btn-secondary">Explore Services</a>
+            <a href="/contact?service=eye-examination" class="btn btn-primary">Book a Consultation <span class="btn-arrow">→</span></a>
+            <a href="/services" class="btn btn-secondary">Explore Services</a>
           </div>
         </div>
       </div>
@@ -536,7 +538,7 @@
     <section class="page-hero">
       <div class="container">
         <span class="section-label">What We Offer</span>
-        <h1 class="section-title">Comprehensive<br>Eye Care Services</h1>
+        <h1 class="section-title" tabindex="-1">Comprehensive<br>Eye Care Services</h1>
         <p class="section-sub">Everything you need for optimal vision health, all in one place in Madhyapur Thimi.</p>
       </div>
     </section>
@@ -560,7 +562,7 @@
                 <li>Retinal assessment</li>
                 <li>Binocular vision analysis</li>
               </ul>
-              <a href="#contact?service=Eye+Examination" class="service-page-link">Book an eye exam <span>→</span></a>
+              <a href="/contact?service=eye-examination" class="service-page-link">Book an eye exam <span>→</span></a>
             </div>
           </article>
           <article class="service-page-card reveal" id="vision-testing">
@@ -580,7 +582,7 @@
                 <li>Near and distance vision</li>
                 <li>Colour vision evaluation</li>
               </ul>
-              <a href="#contact?service=Vision+Testing" class="service-page-link">Schedule vision testing <span>→</span></a>
+              <a href="/contact?service=vision-testing" class="service-page-link">Schedule vision testing <span>→</span></a>
             </div>
           </article>
           <article class="service-page-card reveal" id="prescription-glasses">
@@ -602,7 +604,7 @@
                 <li>Anti-reflection coatings</li>
                 <li>Blue light protection</li>
               </ul>
-              <a href="#eyewear" class="service-page-link">Explore eyewear &amp; lenses <span>→</span></a>
+              <a href="/eyewear" class="service-page-link">Explore eyewear &amp; lenses <span>→</span></a>
             </div>
           </article>
           <article class="service-page-card reveal" id="progressive-lenses">
@@ -623,7 +625,7 @@
                 <li>Digitally optimised optics</li>
                 <li>Various brands available</li>
               </ul>
-              <a href="#eyewear/progressive" class="service-page-link">See progressive lens options <span>→</span></a>
+              <a href="/eyewear#progressive" class="service-page-link">See progressive lens options <span>→</span></a>
             </div>
           </article>
           <article class="service-page-card reveal" id="contact-lenses-service">
@@ -642,7 +644,7 @@
                 <li>Toric lenses for astigmatism</li>
                 <li>Multifocal contact lenses</li>
               </ul>
-              <a href="#contact-lenses" class="service-page-link">View contact lens types &amp; care <span>→</span></a>
+              <a href="/contact-lenses" class="service-page-link">View contact lens types &amp; care <span>→</span></a>
             </div>
           </article>
           <article class="service-page-card reveal" id="eyewear-consultation">
@@ -662,7 +664,7 @@
                 <li>Lens type comparison</li>
                 <li>Budget-friendly options</li>
               </ul>
-              <a href="#contact?service=Frame+Consultation" class="service-page-link">Book a styling session <span>→</span></a>
+              <a href="/contact?service=frame-consultation" class="service-page-link">Book a styling session <span>→</span></a>
             </div>
           </article>
         </div>
@@ -670,8 +672,8 @@
           <h2>Ready for Clearer Vision?</h2>
           <p>Book your comprehensive eye exam or visit our clinic in Madhyapur Thimi — walk-ins are welcome.</p>
           <div class="page-cta-actions">
-            <a href="#contact?service=Eye+Examination" class="btn btn-primary">Book an Appointment <span class="btn-arrow">→</span></a>
-            <a href="#faq" class="btn btn-secondary">Read FAQ</a>
+            <a href="/contact?service=eye-examination" class="btn btn-primary">Book an Appointment <span class="btn-arrow">→</span></a>
+            <a href="/faq" class="btn btn-secondary">Read FAQ</a>
           </div>
         </div>
       </div>
@@ -683,7 +685,7 @@
     <section class="page-hero">
       <div class="container">
         <span class="section-label">Eyeglasses &amp; Lenses</span>
-        <h1 class="section-title">Frames That Fit.<br>Lenses That Work.</h1>
+        <h1 class="section-title" tabindex="-1">Frames That Fit.<br>Lenses That Work.</h1>
         <p class="section-sub">Premium eyewear crafted for comfort, clarity and style.</p>
       </div>
     </section>
@@ -760,21 +762,21 @@
         </div>
         <div class="eyewear-grid">
           <article class="eyewear-card reveal" id="classic-collection">
-            <img src="images/eyewear-display.jpg" alt="Classic eyewear collection display" class="eyewear-img" loading="lazy">
+            <img src="/images/eyewear-display.jpg" alt="Classic eyewear collection display" class="eyewear-img" loading="lazy">
             <div class="eyewear-info">
               <div class="eyewear-name">Classic Collection</div>
               <div class="eyewear-detail">Timeless acetate and metal silhouettes designed for everyday comfort and versatility.</div>
             </div>
           </article>
           <article class="eyewear-card reveal" id="designer-frames">
-            <img src="images/premium-frames.jpg" alt="Premium designer frames" class="eyewear-img" loading="lazy">
+            <img src="/images/premium-frames.jpg" alt="Premium designer frames" class="eyewear-img" loading="lazy">
             <div class="eyewear-info">
               <div class="eyewear-name">Designer Frames</div>
               <div class="eyewear-detail">Refined statement frames crafted with lightweight materials and distinctive detailing.</div>
             </div>
           </article>
           <article class="eyewear-card reveal" id="sports-active">
-            <img src="images/frame-collection.jpg" alt="Sports and active eyewear collection" class="eyewear-img" loading="lazy">
+            <img src="/images/frame-collection.jpg" alt="Sports and active eyewear collection" class="eyewear-img" loading="lazy">
             <div class="eyewear-info">
               <div class="eyewear-name">Sports &amp; Active</div>
               <div class="eyewear-detail">Durable, impact-resistant frames built for active lifestyles and outdoor clarity.</div>
@@ -785,8 +787,8 @@
           <h2>Need Help Choosing Frames or Lenses?</h2>
           <p>Visit our showroom in Madhyapur Thimi for a one-on-one frame styling and lens consultation.</p>
           <div class="page-cta-actions">
-            <a href="#contact?service=Frame+Consultation" class="btn btn-primary">Book Frame Consultation <span class="btn-arrow">→</span></a>
-            <a href="#services" class="btn btn-secondary">View Eye Exam Services</a>
+            <a href="/contact?service=frame-consultation" class="btn btn-primary">Book Frame Consultation <span class="btn-arrow">→</span></a>
+            <a href="/services" class="btn btn-secondary">View Eye Exam Services</a>
           </div>
         </div>
       </div>
@@ -798,7 +800,7 @@
     <section class="page-hero">
       <div class="container">
         <span class="section-label">Contact Lenses</span>
-        <h1 class="section-title">Vision Without<br>The Frames.</h1>
+        <h1 class="section-title" tabindex="-1">Vision Without<br>The Frames.</h1>
         <p class="section-sub">Comfortable, convenient contact lenses fitted professionally for your prescription and
           lifestyle.</p>
       </div>
@@ -919,8 +921,8 @@
           <h2>Ready to Try Contact Lenses?</h2>
           <p>Book a professional contact lens fitting to find the right prescription, fit, and wearing schedule.</p>
           <div class="page-cta-actions">
-            <a href="#contact?service=Contact+Lenses" class="btn btn-primary">Book Contact Lens Fitting <span class="btn-arrow">→</span></a>
-            <a href="#faq" class="btn btn-secondary">Contact Lens FAQs</a>
+            <a href="/contact?service=contact-lenses" class="btn btn-primary">Book Contact Lens Fitting <span class="btn-arrow">→</span></a>
+            <a href="/faq" class="btn btn-secondary">Contact Lens FAQs</a>
           </div>
         </div>
       </div>
@@ -932,7 +934,7 @@
     <section class="page-hero">
       <div class="container">
         <span class="section-label">FAQ</span>
-        <h1 class="section-title">Frequently Asked<br>Questions</h1>
+        <h1 class="section-title" tabindex="-1">Frequently Asked<br>Questions</h1>
         <p class="section-sub">Everything you need to know about our services and what to expect at Vision Optical.</p>
       </div>
     </section>
@@ -1024,8 +1026,8 @@
           <h2>Still Have Questions?</h2>
           <p>Reach out to our optometry team or book an in-person consultation at Vision Optical Center.</p>
           <div class="page-cta-actions">
-            <a href="#contact" class="btn btn-primary">Contact Us <span class="btn-arrow">→</span></a>
-            <a href="#services" class="btn btn-secondary">Explore Services</a>
+            <a href="/contact" class="btn btn-primary">Contact Us <span class="btn-arrow">→</span></a>
+            <a href="/services" class="btn btn-secondary">Explore Services</a>
           </div>
         </div>
       </div>
@@ -1037,7 +1039,7 @@
     <section class="page-hero">
       <div class="container">
         <span class="section-label">Get In Touch</span>
-        <h1 class="section-title">Book Your<br>Eye Appointment</h1>
+        <h1 class="section-title" tabindex="-1">Book Your<br>Eye Appointment</h1>
         <p class="section-sub">Visit us at Madhyapur Thimi, Bhaktapur or reach out to book your next eye care visit.</p>
       </div>
     </section>
@@ -1131,6 +1133,20 @@
       </div>
     </section>
   </div>
+
+  <!-- ==================== 404 PAGE ==================== -->
+  <div id="not-found" class="page">
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-label">404 — Page Not Found</span>
+        <h1 class="section-title" tabindex="-1">Page Not Found</h1>
+        <p class="section-sub">The page you were looking for could not be found. Let's get you back to clear vision.</p>
+        <div class="page-cta-actions">
+          <a href="/" class="btn btn-primary">Back to Home <span class="btn-arrow">→</span></a>
+        </div>
+      </div>
+    </section>
+  </div>
   </main>
 
   <!-- Shared Footer -->
@@ -1138,34 +1154,34 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="#home" class="nav-logo" aria-label="Vision Optical Center - Home">
+          <a href="/" class="nav-logo" aria-label="Vision Optical Center - Home">
             <div class="nav-logo-mark" aria-hidden="true">V</div>
             <span>Vision Optical</span>
           </a>
           <p class="footer-brand-desc">Professional eye care, precision prescriptions, and curated eyewear in Madhyapur Thimi, Bhaktapur since 2016.</p>
-          <a href="#contact" class="footer-cta-link">Book an Appointment <span aria-hidden="true">→</span></a>
+          <a href="/contact?service=eye-examination" class="footer-cta-link">Book an Appointment <span aria-hidden="true">→</span></a>
         </div>
         <div>
           <h3 class="footer-heading">Navigation</h3>
           <ul class="footer-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#eyewear">Eyewear</a></li>
-            <li><a href="#contact-lenses">Contact Lenses</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#faq">FAQ</a></li>
-            <li><a href="#contact">Book Now</a></li>
+            <li><a href="/" data-page="home">Home</a></li>
+            <li><a href="/services" data-page="services">Services</a></li>
+            <li><a href="/eyewear" data-page="eyewear">Eyewear</a></li>
+            <li><a href="/contact-lenses" data-page="contact-lenses">Contact Lenses</a></li>
+            <li><a href="/about" data-page="about">About</a></li>
+            <li><a href="/faq" data-page="faq">FAQ</a></li>
+            <li><a href="/contact?service=eye-examination" data-page="contact">Book Now</a></li>
           </ul>
         </div>
         <div>
           <h3 class="footer-heading">Our Care</h3>
           <ul class="footer-links">
-            <li><a href="#services/eye-exams">Eye Examinations</a></li>
-            <li><a href="#services/vision-testing">Vision Testing</a></li>
-            <li><a href="#eyewear/progressive">Progressive Lenses</a></li>
-            <li><a href="#eyewear/collections">Frame Collections</a></li>
-            <li><a href="#contact-lenses/lens-care">Contact Lens Care</a></li>
-            <li><a href="#services/eyewear-consultation">Frame Consultation</a></li>
+            <li><a href="/services#eye-exams">Eye Examinations</a></li>
+            <li><a href="/services#vision-testing">Vision Testing</a></li>
+            <li><a href="/eyewear#progressive">Progressive Lenses</a></li>
+            <li><a href="/eyewear#collections">Frame Collections</a></li>
+            <li><a href="/contact-lenses#lens-care">Contact Lens Care</a></li>
+            <li><a href="/services#eyewear-consultation">Frame Consultation</a></li>
           </ul>
         </div>
         <div>
@@ -1208,8 +1224,8 @@
     </div>
   </footer>
 
-  <script src="vendor/leaflet/leaflet.js" defer></script>
-  <script src="script.js" defer></script>
+  <script src="/vendor/leaflet/leaflet.js" defer></script>
+  <script src="/script.js" defer></script>
 </body>
 
 </html>

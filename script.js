@@ -5,202 +5,283 @@
 (function () {
   'use strict';
 
-  /* Navigation & Routing */
-  var currentPage = 'home';
+  /* Navigation & Routing — clean URLs via the History API */
+  var BASE_URL = 'https://visionopticalcenter.vercel.app';
 
-  var validPages = ['home', 'about', 'services', 'eyewear', 'contact-lenses', 'faq', 'contact'];
-  var routeAliases = {
-    '': 'home',
-    glasses: 'eyewear',
-    lenses: 'contact-lenses'
-  };
-
-  function parseRoute(rawHash) {
-    var cleaned = (rawHash || '').replace(/^#\/?/, '');
-    var querySplit = cleaned.split('?');
-    var pathPart = querySplit[0] || '';
-    var queryPart = querySplit[1] || '';
-
-    var segments = pathPart.split('/').filter(Boolean);
-    var rawPage = (segments[0] || '').toLowerCase();
-    var page = routeAliases[rawPage] || rawPage || 'home';
-    var sectionId = segments[1] || null;
-
-    if (validPages.indexOf(page) === -1) {
-      page = 'home';
-      sectionId = null;
-    }
-
-    var params = {};
-    if (queryPart) {
-      queryPart.split('&').forEach(function (pair) {
-        var kv = pair.split('=');
-        if (kv[0]) {
-          params[decodeURIComponent(kv[0])] = decodeURIComponent((kv[1] || '').replace(/\+/g, ' '));
-        }
-      });
-    }
-
-    return { page: page, sectionId: sectionId, params: params };
-  }
-
-  function buildHash(page, sectionId, params) {
-    var hash = '#' + page;
-    if (sectionId) hash += '/' + sectionId;
-    if (params && params.service) {
-      hash += '?service=' + encodeURIComponent(params.service);
-    }
-    return hash;
-  }
-
-  window.navigate = function (page, skipHash, sectionId, params) {
-    page = routeAliases[page] || page;
-    if (validPages.indexOf(page) === -1) page = 'home';
-
-    document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
-    var target = document.getElementById(page);
-    if (target) target.classList.add('active');
-
-    document.querySelectorAll('.nav-links a[data-page]').forEach(function (a) {
-      a.classList.toggle('active', a.dataset.page === page);
-    });
-
-    // Update mobile nav active state
-    document.querySelectorAll('.mobile-nav a[data-page]').forEach(function (a) {
-      a.classList.toggle('active', a.dataset.page === page);
-    });
-
-    currentPage = page;
-
-    // Update page meta tags for SEO (title, description, canonical, OG, Twitter)
-    updatePageMeta(page);
-
-    // Update URL hash without triggering duplicate hashchange navigation
-    var targetHash = buildHash(page, sectionId, params);
-    if (!skipHash && location.hash !== targetHash) {
-      history.pushState(null, '', targetHash);
-    }
-
-    // Pre-select service on contact page when navigated from a contextual CTA
-    if (page === 'contact' && params && params.service) {
-      var serviceSelect = document.getElementById('contact-service');
-      if (serviceSelect) {
-        for (var i = 0; i < serviceSelect.options.length; i++) {
-          if (serviceSelect.options[i].text === params.service || serviceSelect.options[i].value === params.service) {
-            serviceSelect.selectedIndex = i;
-            break;
-          }
-        }
-      }
-    }
-
-    if (sectionId) {
-      setTimeout(function () {
-        var sec = document.getElementById(sectionId);
-        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 60);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    setTimeout(checkReveal, 200);
-
-    // Refresh map when navigating to contact page
-    if (page === 'contact') {
-      requestAnimationFrame(refreshMap);
-    }
-  };
-
-  /* Handle browser back/forward buttons and initial page load */
-  function navigateFromHash() {
-    var route = parseRoute(location.hash);
-    navigate(route.page, true, route.sectionId, route.params);
-  }
-
-  window.addEventListener('hashchange', navigateFromHash);
-  window.addEventListener('popstate', navigateFromHash);
-
-  /* Delegated handler for all internal hash links */
-  document.addEventListener('click', function (e) {
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var link = e.target.closest('a[href^="#"]');
-    if (!link) return;
-    var href = link.getAttribute('href');
-    if (!href || href === '#') return;
-
-    e.preventDefault();
-    var route = parseRoute(href);
-    navigate(route.page, false, route.sectionId, route.params);
-    if (link.closest('.mobile-nav')) {
-      window.closeMobileNav();
-    }
-  });
-
-  /* Page-specific meta data for SEO */
-  var pageMeta = {
-    home: {
+  var routes = {
+    '/': {
+      viewId: 'home',
       title: 'Vision Optical Center | Premium Eye Care in Madhyapur Thimi, Bhaktapur',
-      desc: 'Professional eye exams, prescription glasses & contact lenses in Madhyapur Thimi, Bhaktapur. Book your appointment at Vision Optical Center today.'
+      description: 'Professional eye exams, prescription glasses & contact lenses in Madhyapur Thimi, Bhaktapur. Book your appointment at Vision Optical Center today.'
     },
-    about: {
+    '/about': {
+      viewId: 'about',
       title: 'About Us | Vision Optical Center | Eye Care in Madhyapur Thimi, Bhaktapur',
-      desc: 'Vision Optical Center has served Bhaktapur since 2016 with expert eye care, precision prescriptions, and quality optical solutions. Book your visit today.'
+      description: 'Vision Optical Center has served Bhaktapur since 2016 with expert eye care, precision prescriptions, and quality optical solutions. Book your visit today.'
     },
-    services: {
+    '/services': {
+      viewId: 'services',
       title: 'Our Services | Vision Optical Center | Eye Care in Madhyapur Thimi, Bhaktapur',
-      desc: 'Comprehensive eye care services in Madhyapur Thimi, Bhaktapur \u2014 eye exams, vision testing, prescription glasses, progressive lenses, contact lenses and styling.'
+      description: 'Comprehensive eye care services in Madhyapur Thimi, Bhaktapur — eye exams, vision testing, prescription glasses, progressive lenses, contact lenses and styling.'
     },
-    eyewear: {
+    '/eyewear': {
+      viewId: 'eyewear',
       title: 'Eyewear & Lenses | Vision Optical Center | Madhyapur Thimi',
-      desc: 'Premium prescription glasses, progressive lenses, blue light and UV protection, and curated frame collections in Madhyapur Thimi.'
+      description: 'Premium prescription glasses, progressive lenses, blue light and UV protection, and curated frame collections in Madhyapur Thimi.'
     },
-    'contact-lenses': {
+    '/contact-lenses': {
+      viewId: 'contact-lenses',
       title: 'Contact Lenses | Vision Optical Center | Madhyapur Thimi, Bhaktapur',
-      desc: 'Professional contact lens fitting in Bhaktapur \u2014 daily, monthly, toric and multifocal options. Comfort and clarity at Vision Optical Center.'
+      description: 'Professional contact lens fitting in Bhaktapur — daily, monthly, toric and multifocal options. Comfort and clarity at Vision Optical Center.'
     },
-    faq: {
+    '/faq': {
+      viewId: 'faq',
       title: 'FAQ | Vision Optical Center | Eye Care in Madhyapur Thimi, Bhaktapur',
-      desc: 'Answers to common questions about eye exams, prescription glasses, contact lenses, progressive lenses and operating hours at Vision Optical Center.'
+      description: 'Answers to common questions about eye exams, prescription glasses, contact lenses, progressive lenses and operating hours at Vision Optical Center.'
     },
-    contact: {
+    '/contact': {
+      viewId: 'contact',
       title: 'Contact Us | Vision Optical Center | Book an Eye Appointment in Bhaktapur',
-      desc: 'Book your eye appointment at Vision Optical Center in Madhyapur Thimi, Bhaktapur. Call 986-0479291, email us, or walk in during business hours.'
+      description: 'Book your eye appointment at Vision Optical Center in Madhyapur Thimi, Bhaktapur. Call 986-0479291, email us, or walk in during business hours.'
     }
   };
 
-  /* Update all SEO meta tags based on current page */
-  function updatePageMeta(page) {
-    var baseUrl = 'https://visionopticalcenter.com';
-    var canonicalUrl = page === 'home' ? baseUrl + '/' : baseUrl + '/#' + page;
-    var meta = pageMeta[page] || pageMeta.home;
+  var notFoundRoute = {
+    viewId: 'not-found',
+    title: 'Page Not Found | Vision Optical Center | Madhyapur Thimi, Bhaktapur',
+    description: 'The page you were looking for could not be found. Explore eye care at Vision Optical Center in Madhyapur Thimi, Bhaktapur.'
+  };
 
-    // Canonical URL
+  var serviceLabels = {
+    'eye-examination': 'Eye Examination',
+    'vision-testing': 'Vision Testing',
+    'prescription-glasses': 'Prescription Glasses',
+    'progressive-lenses': 'Progressive Lenses',
+    'contact-lenses': 'Contact Lenses',
+    'frame-consultation': 'Frame Consultation',
+    other: 'Other'
+  };
+
+  var legacyPaths = {
+    '': '/',
+    home: '/',
+    about: '/about',
+    services: '/services',
+    eyewear: '/eyewear',
+    'contact-lenses': '/contact-lenses',
+    faq: '/faq',
+    contact: '/contact',
+    glasses: '/eyewear',
+    lenses: '/contact-lenses'
+  };
+
+  var scrollPositions = {};
+  var lastKey = 'initial';
+  var keyCount = 0;
+
+  function normalizePath(path) {
+    var clean = (path || '/').split(/[?#]/)[0].toLowerCase();
+    if (clean.charAt(0) !== '/') clean = '/' + clean;
+    clean = clean.replace(/\/+$/, '');
+    return clean || '/';
+  }
+
+  function nextKey() {
+    lastKey = 'route-' + (++keyCount);
+    return lastKey;
+  }
+
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function scrollBehavior() {
+    return prefersReducedMotion() ? 'auto' : 'smooth';
+  }
+
+  function slugFromLabel(label) {
+    var value = String(label || '').trim().toLowerCase().replace(/[\s_]+/g, '-');
+    if (serviceLabels[value]) return value;
+    var found = null;
+    Object.keys(serviceLabels).forEach(function (slug) {
+      if (serviceLabels[slug].toLowerCase() === value) found = slug;
+    });
+    return found;
+  }
+
+  function applyServiceParam(params) {
+    var select = document.getElementById('contact-service');
+    if (!select) return;
+    var slug = params ? params.get('service') : null;
+    select.value = (slug && serviceLabels[slug]) || '';
+  }
+
+  function updatePageMeta(path, route) {
+    var canonicalUrl = BASE_URL + path;
     var canonicalLink = document.querySelector('link[rel="canonical"]');
     if (canonicalLink) canonicalLink.href = canonicalUrl;
 
-    // Page title
-    document.title = meta.title;
+    document.title = route.title;
 
-    // Meta description
     var metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.content = meta.desc;
+    if (metaDesc) metaDesc.content = route.description;
 
-    // Open Graph
     var ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl) ogUrl.content = canonicalUrl;
 
     var ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.content = meta.title;
+    if (ogTitle) ogTitle.content = route.title;
 
     var ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.content = meta.desc;
+    if (ogDesc) ogDesc.content = route.description;
 
-    // Twitter Card
     var twTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twTitle) twTitle.content = meta.title;
+    if (twTitle) twTitle.content = route.title;
 
     var twDesc = document.querySelector('meta[name="twitter:description"]');
-    if (twDesc) twDesc.content = meta.desc;
+    if (twDesc) twDesc.content = route.description;
   }
+
+  function setActiveState(viewId) {
+    var activePage = viewId === 'not-found' ? '' : viewId;
+    document.querySelectorAll('a[data-page]').forEach(function (link) {
+      var isActive = !!activePage && link.getAttribute('data-page') === activePage;
+      link.classList.toggle('active', isActive);
+      if (isActive && link.closest('.nav-links')) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  function render(url, options) {
+    options = options || {};
+    var path = normalizePath(url.pathname);
+    var route = routes[path] || notFoundRoute;
+    var stateKey = (history.state && history.state.key) || lastKey;
+
+    document.querySelectorAll('.page').forEach(function (page) {
+      page.classList.toggle('active', page.id === route.viewId);
+    });
+    setActiveState(route.viewId);
+    window.closeMobileNav();
+    updatePageMeta(path, route);
+    applyServiceParam(url.searchParams);
+
+    if (route.viewId === 'contact') requestAnimationFrame(refreshMap);
+
+    var announcer = document.getElementById('route-announcer');
+    if (announcer) {
+      announcer.textContent = '';
+      setTimeout(function () { announcer.textContent = route.title; }, 60);
+    }
+
+    var view = document.getElementById(route.viewId);
+    var heading = view && view.querySelector('h1');
+    if (heading) {
+      heading.setAttribute('tabindex', '-1');
+      heading.focus({ preventScroll: true });
+    }
+
+    var anchorId = decodeURIComponent((url.hash || '').replace(/^#/, ''));
+    var anchor = anchorId ? document.getElementById(anchorId) : null;
+    if (options.scroll !== false) {
+      if (anchor) anchor.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+      else window.scrollTo({ top: 0, behavior: scrollBehavior() });
+    } else {
+      if (anchor) anchor.scrollIntoView({ behavior: 'auto', block: 'start' });
+      else window.scrollTo({ top: scrollPositions[stateKey] || 0, behavior: 'auto' });
+    }
+
+    setTimeout(checkReveal, 200);
+    lastKey = stateKey;
+  }
+
+  window.navigate = function (path, options) {
+    options = options || {};
+    var url = new URL(path || '/', window.location.origin);
+    url.pathname = normalizePath(url.pathname);
+
+    if (options.push !== false) {
+      scrollPositions[lastKey] = window.scrollY;
+      history.pushState({ key: nextKey() }, '', url.pathname + url.search + url.hash);
+    }
+    render(url, { scroll: options.scroll !== false });
+  };
+
+  function legacyUrl(url) {
+    if (!url.hash || url.hash === '#') return null;
+    var raw = url.hash.replace(/^#/, '');
+    var queryAt = raw.indexOf('?');
+    var pathPart = queryAt === -1 ? raw : raw.slice(0, queryAt);
+    var queryPart = queryAt === -1 ? '' : raw.slice(queryAt + 1);
+    var segments = pathPart.split('/').filter(Boolean);
+    var page = (segments[0] || '').toLowerCase();
+
+    if (!Object.prototype.hasOwnProperty.call(legacyPaths, page)) return null;
+
+    var target = new URL(legacyPaths[page], window.location.origin);
+    if (segments.length > 1 && document.getElementById(segments[1])) {
+      target.hash = segments[1];
+    }
+    if (queryPart) {
+      var params = new URLSearchParams(queryPart);
+      var service = params.get('service');
+      if (service) {
+        var slug = slugFromLabel(service);
+        if (slug) target.searchParams.set('service', slug);
+      }
+    }
+    url.searchParams.forEach(function (value, key) {
+      if (!target.searchParams.has(key)) target.searchParams.set(key, value);
+    });
+    return target;
+  }
+
+  /* Browser back/forward: restore the previous scroll position when practical */
+  window.addEventListener('popstate', function () {
+    scrollPositions[lastKey] = window.scrollY;
+    render(new URL(window.location.href), { scroll: false });
+  });
+
+  /* One delegated listener for every internal link */
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!e.target || typeof e.target.closest !== 'function') return;
+
+    var link = e.target.closest('a[href]');
+    if (!link) return;
+    var target = link.getAttribute('target');
+    if (link.hasAttribute('download') || (target && target !== '_self')) return;
+
+    var href = link.getAttribute('href');
+    if (!href) return;
+
+    if (href.charAt(0) === '#') {
+      var localId = decodeURIComponent(href.slice(1));
+      var localTarget = localId ? document.getElementById(localId) : null;
+      e.preventDefault();
+      if (localTarget) {
+        localTarget.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+        if (localId === 'main-content') localTarget.focus({ preventScroll: true });
+      } else {
+        window.scrollTo({ top: 0, behavior: scrollBehavior() });
+      }
+      return;
+    }
+
+    if (/^(mailto:|tel:|sms:|javascript:|data:)/i.test(href)) return;
+
+    var url;
+    try {
+      url = new URL(href, window.location.href);
+    } catch (err) {
+      return;
+    }
+    if (url.origin !== window.location.origin) return;
+    if (/\.[a-z0-9]+$/i.test(url.pathname)) return;
+
+    e.preventDefault();
+    window.navigate(url.pathname + url.search + url.hash, { push: true, scroll: true });
+  });
 
   /* Mobile Navigation — Toggle */
   window.toggleMobileNav = function () {
@@ -308,6 +389,18 @@
       form.reset();
     }, 3000);
   };
+
+  /* Keep the service query parameter in sync with manual dropdown changes */
+  var serviceSelect = document.getElementById('contact-service');
+  if (serviceSelect) {
+    serviceSelect.addEventListener('change', function () {
+      var url = new URL(window.location.href);
+      var slug = slugFromLabel(this.value);
+      if (slug) url.searchParams.set('service', slug);
+      else url.searchParams.delete('service');
+      history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+    });
+  }
 
   /* Keyboard Support */
   document.addEventListener('keydown', function (e) {
@@ -434,8 +527,16 @@
     mapResizeTimer = setTimeout(function () { mapInstance.invalidateSize(); }, 200);
   });
 
-  // Restore page from URL hash on initial load
-  navigateFromHash();
+  /* First load: route from location.pathname, with backward compatibility for old hashes */
+  var initialUrl = new URL(window.location.href);
+  var redirected = legacyUrl(initialUrl);
+  if (redirected) initialUrl = redirected;
+  var normalized = normalizePath(initialUrl.pathname);
+  if (normalized !== initialUrl.pathname || redirected || !history.state) {
+    initialUrl.pathname = normalized;
+    history.replaceState({ key: lastKey }, '', initialUrl.pathname + initialUrl.search + initialUrl.hash);
+  }
+  render(initialUrl, { scroll: false });
 
   // Only initialize now if the contact page is already visible; otherwise the
   // map is created lazily the first time the user opens the contact page.

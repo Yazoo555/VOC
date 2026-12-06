@@ -130,6 +130,29 @@ textarea:focus-visible,
   border: 0;
 }
 
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 1100;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 500;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+#not-found .page-cta-actions {
+  margin-top: var(--space-6);
+}
+
 /* Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
