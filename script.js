@@ -117,7 +117,11 @@
   }
 
   function updatePageMeta(path, route) {
-    var canonicalUrl = BASE_URL + path;
+    var isNotFound = route.viewId === 'not-found';
+    var robotsMeta = document.querySelector('meta[name="robots"]');
+    if (robotsMeta) robotsMeta.content = isNotFound ? 'noindex, nofollow' : 'index, follow';
+
+    var canonicalUrl = BASE_URL + (isNotFound ? '/' : path);
     var canonicalLink = document.querySelector('link[rel="canonical"]');
     if (canonicalLink) canonicalLink.href = canonicalUrl;
 
