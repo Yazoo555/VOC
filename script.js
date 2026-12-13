@@ -368,6 +368,84 @@
 
   /* Contact Form -> Google Docs (Apps Script Web App) */
   var CONTACT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyecn-jWEZVdBwp-PzeDzaoU_3ZfqWuDegge63f9208B8pr8OKoqKd5KvIyaEGNtb99/exec';
+  var NEPALI_MOBILE_RE = /^(97|98)\d{8}$/;
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function setFieldError(input, errorId, message) {
+    var errorEl = document.getElementById(errorId);
+    if (input) {
+      input.classList.toggle('is-invalid', Boolean(message));
+      input.setAttribute('aria-invalid', message ? 'true' : 'false');
+    }
+    if (errorEl) errorEl.textContent = message || '';
+  }
+
+  function validateNameField(input) {
+    var val = input ? input.value.trim() : '';
+    var msg = val ? '' : 'Please enter your full name.';
+    setFieldError(input, 'contact-name-error', msg);
+    return !msg;
+  }
+
+  function validatePhoneField(input) {
+    var val = input ? input.value.replace(/\D/g, '') : '';
+    if (input && input.value !== val) input.value = val;
+    var msg = '';
+    if (!val) {
+      msg = 'Please enter your 10-digit Nepali mobile number.';
+    } else if (!NEPALI_MOBILE_RE.test(val)) {
+      msg = 'Enter a valid 10-digit Nepali mobile number starting with 98 or 97.';
+    }
+    setFieldError(input, 'contact-phone-error', msg);
+    return !msg;
+  }
+
+  function validateEmailField(input) {
+    var val = input ? input.value.trim() : '';
+    var msg = '';
+    if (val && !EMAIL_RE.test(val)) {
+      msg = 'Please enter a valid email address (e.g. name@example.com).';
+    }
+    setFieldError(input, 'contact-email-error', msg);
+    return !msg;
+  }
+
+  var contactNameEl = document.getElementById('contact-name');
+  var contactPhoneEl = document.getElementById('contact-phone');
+  var contactEmailEl = document.getElementById('contact-email');
+
+  if (contactNameEl) {
+    contactNameEl.addEventListener('input', function () {
+      if (this.classList.contains('is-invalid')) validateNameField(this);
+    });
+    contactNameEl.addEventListener('blur', function () { validateNameField(this); });
+  }
+
+  if (contactPhoneEl) {
+    contactPhoneEl.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var allowed = ['Backspace', 'Delete', 'Tab', 'Escape', 'Enter', 'ArrowLeft', 'ArrowRight', 'Home', 'End'];
+      if (allowed.indexOf(e.key) !== -1) return;
+      if (!/^[0-9]$/.test(e.key)) {
+        e.preventDefault();
+      }
+    });
+    contactPhoneEl.addEventListener('input', function () {
+      var cleaned = this.value.replace(/\D/g, '').slice(0, 10);
+      if (this.value !== cleaned) this.value = cleaned;
+      if (this.classList.contains('is-invalid') || cleaned.length === 10) {
+        validatePhoneField(this);
+      }
+    });
+    contactPhoneEl.addEventListener('blur', function () { validatePhoneField(this); });
+  }
+
+  if (contactEmailEl) {
+    contactEmailEl.addEventListener('input', function () {
+      if (this.classList.contains('is-invalid')) validateEmailField(this);
+    });
+    contactEmailEl.addEventListener('blur', function () { validateEmailField(this); });
+  }
 
   window.handleFormSubmit = function (e) {
     e.preventDefault();
@@ -379,10 +457,13 @@
     var messageInput = document.getElementById('contact-message');
     var submitBtn = form.querySelector('button[type="submit"]');
 
-    if (!nameInput || !nameInput.value.trim()) {
-      if (nameInput) nameInput.focus();
-      return;
-    }
+    var isNameValid = validateNameField(nameInput);
+    var isPhoneValid = validatePhoneField(phoneInput);
+    var isEmailValid = validateEmailField(emailInput);
+
+    if (!isNameValid) { if (nameInput) nameInput.focus(); return; }
+    if (!isPhoneValid) { if (phoneInput) phoneInput.focus(); return; }
+    if (!isEmailValid) { if (emailInput) emailInput.focus(); return; }
 
     var payload = {
       name: nameInput.value.trim(),
