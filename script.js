@@ -366,28 +366,77 @@
     }
   };
 
-  /* Contact Form */
+  /* Contact Form -> Google Docs (Apps Script Web App) */
+  var CONTACT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyecn-jWEZVdBwp-PzeDzaoU_3ZfqWuDegge63f9208B8pr8OKoqKd5KvIyaEGNtb99/exec';
+
   window.handleFormSubmit = function (e) {
     e.preventDefault();
     var form = e.target;
-    var nameInput = form.querySelector('input[type="text"]');
+    var nameInput = document.getElementById('contact-name') || form.querySelector('input[type="text"]');
+    var phoneInput = document.getElementById('contact-phone');
+    var emailInput = document.getElementById('contact-email');
+    var serviceInput = document.getElementById('contact-service');
+    var messageInput = document.getElementById('contact-message');
     var submitBtn = form.querySelector('button[type="submit"]');
 
-    if (!nameInput || !nameInput.value.trim()) { nameInput.focus(); return; }
+    if (!nameInput || !nameInput.value.trim()) {
+      if (nameInput) nameInput.focus();
+      return;
+    }
+
+    var payload = {
+      name: nameInput.value.trim(),
+      phone: phoneInput ? phoneInput.value.trim() : '',
+      email: emailInput ? emailInput.value.trim() : '',
+      service: serviceInput ? serviceInput.value.trim() : '',
+      message: messageInput ? messageInput.value.trim() : '',
+      pageUrl: window.location.href
+    };
 
     var originalText = submitBtn.innerHTML;
-    submitBtn.innerHTML = '✓ Message Sent';
-    submitBtn.style.background = 'var(--color-success)';
-    submitBtn.style.color = 'white';
+    submitBtn.innerHTML = 'Sending...';
     submitBtn.disabled = true;
 
-    setTimeout(function () {
-      submitBtn.innerHTML = originalText;
-      submitBtn.style.background = '';
-      submitBtn.style.color = '';
-      submitBtn.disabled = false;
-      form.reset();
-    }, 3000);
+    var finishSuccess = function () {
+      submitBtn.innerHTML = '✓ Message Sent';
+      submitBtn.style.background = 'var(--color-success)';
+      submitBtn.style.color = 'white';
+
+      setTimeout(function () {
+        submitBtn.innerHTML = originalText;
+        submitBtn.style.background = '';
+        submitBtn.style.color = '';
+        submitBtn.disabled = false;
+        form.reset();
+      }, 3000);
+    };
+
+    var finishError = function () {
+      submitBtn.innerHTML = 'Failed — Please Call Us';
+      submitBtn.style.background = '#B91C1C';
+      submitBtn.style.color = 'white';
+
+      setTimeout(function () {
+        submitBtn.innerHTML = originalText;
+        submitBtn.style.background = '';
+        submitBtn.style.color = '';
+        submitBtn.disabled = false;
+      }, 3500);
+    };
+
+    if (!CONTACT_SCRIPT_URL || CONTACT_SCRIPT_URL.indexOf('https://script.google.com/') !== 0) {
+      finishSuccess();
+      return;
+    }
+
+    fetch(CONTACT_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    })
+      .then(finishSuccess)
+      .catch(finishError);
   };
 
   /* Keep the service query parameter in sync with manual dropdown changes */
