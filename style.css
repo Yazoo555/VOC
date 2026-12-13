@@ -1664,7 +1664,9 @@ footer {
 }
 
 .form-input.is-invalid,
-.form-input.is-invalid:focus {
+.form-input.is-invalid:focus,
+.form-textarea.is-invalid,
+.form-textarea.is-invalid:focus {
   border-color: #DC2626;
 }
 

@@ -1198,14 +1198,15 @@
                 hours.</p>
               <form class="contact-form" onsubmit="handleFormSubmit(event)" novalidate>
                 <div class="form-row">
-                  <div class="form-group"><label class="form-label" for="contact-name">Full Name</label><input
-                      type="text" id="contact-name" class="form-input" placeholder="Your full name"
-                      autocomplete="name" required><span class="form-error" id="contact-name-error"
+                  <div class="form-group"><label class="form-label" for="contact-name">Full Name <span
+                        aria-hidden="true">*</span></label><input type="text" id="contact-name" class="form-input"
+                      placeholder="Your full name" autocomplete="name" required><span class="form-error"
+                      id="contact-name-error" aria-live="polite"></span></div>
+                  <div class="form-group"><label class="form-label" for="contact-phone">Phone Number <span
+                        aria-hidden="true">*</span></label><input type="tel" id="contact-phone" class="form-input"
+                      placeholder="98XXXXXXXX" inputmode="numeric" maxlength="10" pattern="(97|98)[0-9]{8}"
+                      autocomplete="tel-national" required><span class="form-error" id="contact-phone-error"
                       aria-live="polite"></span></div>
-                  <div class="form-group"><label class="form-label" for="contact-phone">Phone Number</label><input
-                      type="tel" id="contact-phone" class="form-input" placeholder="98XXXXXXXX"
-                      inputmode="numeric" maxlength="10" pattern="(97|98)[0-9]{8}" autocomplete="tel-national"
-                      required><span class="form-error" id="contact-phone-error" aria-live="polite"></span></div>
                 </div>
                 <div class="form-group"><label class="form-label" for="contact-email">Email Address</label><input
                     type="email" id="contact-email" class="form-input" placeholder="your@email.com"
@@ -1224,9 +1225,10 @@
                     <option>Other</option>
                   </select>
                 </div>
-                <div class="form-group"><label class="form-label" for="contact-message">Message</label><textarea
-                    id="contact-message" class="form-textarea"
-                    placeholder="Tell us about your vision concerns..."></textarea></div>
+                <div class="form-group"><label class="form-label" for="contact-message">Message <span
+                      aria-hidden="true">*</span></label><textarea id="contact-message" class="form-textarea"
+                    placeholder="Tell us about your vision concerns..." required></textarea><span class="form-error"
+                    id="contact-message-error" aria-live="polite"></span></div>
                 <button type="submit" class="btn btn-primary btn-full">Send Message
                   <span class="btn-arrow">→</span></button>
               </form>

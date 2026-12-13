@@ -410,9 +410,17 @@
     return !msg;
   }
 
+  function validateMessageField(input) {
+    var val = input ? input.value.trim() : '';
+    var msg = val ? '' : 'Please enter a message.';
+    setFieldError(input, 'contact-message-error', msg);
+    return !msg;
+  }
+
   var contactNameEl = document.getElementById('contact-name');
   var contactPhoneEl = document.getElementById('contact-phone');
   var contactEmailEl = document.getElementById('contact-email');
+  var contactMessageEl = document.getElementById('contact-message');
 
   if (contactNameEl) {
     contactNameEl.addEventListener('input', function () {
@@ -447,6 +455,13 @@
     contactEmailEl.addEventListener('blur', function () { validateEmailField(this); });
   }
 
+  if (contactMessageEl) {
+    contactMessageEl.addEventListener('input', function () {
+      if (this.classList.contains('is-invalid')) validateMessageField(this);
+    });
+    contactMessageEl.addEventListener('blur', function () { validateMessageField(this); });
+  }
+
   window.handleFormSubmit = function (e) {
     e.preventDefault();
     var form = e.target;
@@ -460,10 +475,12 @@
     var isNameValid = validateNameField(nameInput);
     var isPhoneValid = validatePhoneField(phoneInput);
     var isEmailValid = validateEmailField(emailInput);
+    var isMessageValid = validateMessageField(messageInput);
 
     if (!isNameValid) { if (nameInput) nameInput.focus(); return; }
     if (!isPhoneValid) { if (phoneInput) phoneInput.focus(); return; }
     if (!isEmailValid) { if (emailInput) emailInput.focus(); return; }
+    if (!isMessageValid) { if (messageInput) messageInput.focus(); return; }
 
     var payload = {
       name: nameInput.value.trim(),
