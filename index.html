@@ -13,6 +13,8 @@
   <meta name="robots" content="index, follow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#FAFAF8">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
   <!-- Canonical URL -->
   <link rel="canonical" href="https://visionopticalcenter.vercel.app/">
@@ -51,6 +53,7 @@
   {
     "@context": "https://schema.org",
     "@type": "Optician",
+    "@id": "https://visionopticalcenter.vercel.app/#optician",
     "name": "Vision Optical Center",
     "alternateName": "Vision Optical Center Madhyapur Thimi",
     "description": "Professional eye examinations, prescription glasses, progressive lenses, contact lenses and comprehensive eye care services in Madhyapur Thimi, Bhaktapur, Nepal.",
@@ -58,13 +61,33 @@
     "telephone": "+9779860479291",
     "email": "visionoptical002@gmail.com",
     "foundingDate": "2016",
-    "areaServed": ["Madhyapur Thimi", "Bhaktapur", "Nepal"],
+    "areaServed": [
+      "Madhyapur Thimi",
+      "Bhaktapur",
+      "Sanothimi",
+      "Bode",
+      "Gatthaghar",
+      "Kaushaltar",
+      "Lokanthali",
+      "Sallaghari",
+      "Kathmandu Valley"
+    ],
     "priceRange": "$$",
-    "image": "https://visionopticalcenter.vercel.app/Image2.jpg",
+    "image": [
+      "https://visionopticalcenter.vercel.app/images/og-hero.jpg",
+      "https://visionopticalcenter.vercel.app/images/home-hero.webp",
+      "https://visionopticalcenter.vercel.app/images/about-clinic.webp"
+    ],
+    "hasMap": "https://share.google/eGL0Oj2yDmDlIl2Y6",
+    "sameAs": [
+      "https://share.google/eGL0Oj2yDmDlIl2Y6"
+    ],
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Madhyapur Thimi",
-      "addressLocality": "Bhaktapur",
+      "addressLocality": "Madhyapur Thimi",
+      "addressRegion": "Bagmati Province",
+      "postalCode": "44600",
       "addressCountry": "NP"
     },
     "geo": {
@@ -86,17 +109,82 @@
         "closes": "10:00"
       }
     ],
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "500",
-      "bestRating": "5"
-    },
-    "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "NPR",
-      "offerCount": "6"
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Eye Care & Optical Services",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Comprehensive Eye Examination" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Vision Testing & Refraction" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Prescription Glasses" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Progressive Lenses" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Contact Lenses & Fitting" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Eyewear Styling Consultation" } }
+      ]
     }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How often should I get an eye exam?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Adults with no vision problems should have a comprehensive eye exam every 1-2 years. If you wear glasses or contact lenses, have a family history of eye disease, or experience any vision changes, annual exams are recommended. Children should have their first eye exam at age 1 and regular follow-ups throughout school years."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you provide prescription glasses?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, we offer a full range of prescription glasses including single-vision lenses for nearsightedness, farsightedness and astigmatism, as well as reading glasses, bifocals and progressive lenses with high-index, polycarbonate and Trivex lens options."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are progressive lenses available?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, we specialise in progressive (no-line multifocal) lenses for patients over 40 who need correction for both near and far vision, including standard, enhanced and premium digital progressive designs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you offer contact lenses?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, we offer daily disposable lenses, monthly replacement lenses, toric lenses for astigmatism, and multifocal contact lenses with a contact lens fitting consultation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does an eye examination take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A comprehensive eye examination at Vision Optical Center typically takes 30-45 minutes, including history review, visual acuity testing, refraction, and ocular health assessment."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are your operating hours?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We are open Sunday through Friday from 10:30 AM to 7:30 PM, and on Saturdays from 8:00 AM to 10:00 AM in Madhyapur Thimi, Bhaktapur."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do children need eye exams?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, children's eye exams are very important. We recommend children have their first eye exam at around age 1, then again before starting school, and annually during school years."
+        }
+      }
+    ]
   }
   </script>
 </head>
@@ -1098,6 +1186,8 @@
                 <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">8:00 AM – 10:00
                     AM</span></div>
               </div>
+              <a href="https://share.google/eGL0Oj2yDmDlIl2Y6" target="_blank" rel="noopener noreferrer"
+                class="inline-link" style="margin-top:20px">View on Google Maps &amp; Reviews <span>→</span></a>
             </div>
             <div class="map-embed" id="map"></div>
           </div>
@@ -1184,6 +1274,7 @@
             <li><a href="/about" data-page="about">About</a></li>
             <li><a href="/faq" data-page="faq">FAQ</a></li>
             <li><a href="/contact?service=eye-examination" data-page="contact">Book Now</a></li>
+            <li><a href="https://share.google/eGL0Oj2yDmDlIl2Y6" target="_blank" rel="noopener noreferrer">Google Maps &amp; Reviews</a></li>
           </ul>
         </div>
         <div>

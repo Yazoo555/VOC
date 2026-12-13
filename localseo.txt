@@ -1,0 +1,137 @@
+================================================================================
+VISION OPTICAL CENTER — LOCAL SEO AUDIT & IMPLEMENTATION CHECKLIST (localseo.txt)
+================================================================================
+Business Name : Vision Optical Center
+Location      : Madhyapur Thimi, Bhaktapur, Nepal
+Phone         : +977 9860479291
+Email         : visionoptical002@gmail.com
+Website       : https://visionopticalcenter.vercel.app
+GMB Profile   : https://share.google/eGL0Oj2yDmDlIl2Y6
+================================================================================
+
+1. GOOGLE BUSINESS PROFILE (GBP / GMB) ALIGNMENT
+--------------------------------------------------------------------------------
+- Exact NAP Consistency:
+  Ensure Name, Address, Phone, and Opening Hours on the website (Footer,
+  Contact page, and JSON-LD schema) match your Google Business Profile
+  character-for-character:
+    * Name   : Vision Optical Center
+    * Address: [Add exact Ward / Tole / Landmark, Madhyapur Thimi, Bhaktapur 44600, Nepal]
+    * Phone  : +977 9860479291
+    * Hours  : Sun–Fri 10:30 AM – 7:30 PM | Sat 8:00 AM – 10:00 AM (verify against GBP!)
+- Primary & Secondary GBP Categories:
+    * Primary   : Optician
+    * Secondary : Eye Care Center, Optometrist, Sunglasses Store, Contact Lenses Supplier
+- GBP Link Integration on Website:
+    * Add "Find Us on Google Maps" and "Leave a Google Review" links pointing to
+      https://share.google/eGL0Oj2yDmDlIl2Y6 (or the full Google Maps place URL)
+      in the Contact section, Testimonials section, and Footer.
+- GBP Posts & Photos:
+    * Upload the new clinic, eyewear, and equipment photos (same WebP/JPG set)
+      to your GBP profile with geotagged/descriptive filenames.
+    * Post weekly updates (offers, eye checkup camps, new frame arrivals).
+- Google Reviews Strategy:
+    * Share your GBP review link with happy patients via WhatsApp/SMS after
+      appointments and reply to every review mentioning services + location
+      naturally (e.g., "Thank you for visiting Vision Optical Center in Madhyapur Thimi!").
+
+
+2. CRITICAL TECHNICAL SEO FIXES IN CURRENT WEBSITE CODE
+--------------------------------------------------------------------------------
+[A] Fix Outdated Image URL in JSON-LD (index.html line 63)
+    - Current : "image": "https://visionopticalcenter.vercel.app/Image2.jpg"
+    - Fix     : Update to "https://visionopticalcenter.vercel.app/images/og-hero.jpg"
+                (and/or add an array including home-hero.webp, about-clinic.webp).
+
+[B] Enrich Optician JSON-LD Schema (index.html lines 50-101)
+    - Add "sameAs": ["https://share.google/eGL0Oj2yDmDlIl2Y6"] (and Facebook/Instagram
+      URLs if you have them).
+    - Add "hasMap": "https://share.google/eGL0Oj2yDmDlIl2Y6" (or full Google Maps URL).
+    - Complete "address":
+        "streetAddress": "[Exact Street/Chowk/Ward], Madhyapur Thimi",
+        "addressLocality": "Madhyapur Thimi",
+        "addressRegion": "Bagmati Province",
+        "postalCode": "44600",
+        "addressCountry": "NP"
+    - Expand "areaServed" with nearby localities:
+        ["Madhyapur Thimi", "Bhaktapur", "Sanothimi", "Bode", "Gatthaghar",
+         "Kaushaltar", "Lokanthali", "Sallaghari", "Kathmandu Valley"]
+    - Add "hasOfferCatalog" listing your 6 core services (Comprehensive Eye Exam,
+      Vision Testing, Prescription Glasses, Progressive Lenses, Contact Lenses,
+      Eyewear Consultation).
+    - Review "aggregateRating":
+        Google restricts self-serving AggregateRating on LocalBusiness unless
+        verifiable reviews are displayed on the page and match your GBP count.
+        Keep reviewCount accurate to your actual Google review count.
+
+[C] Fix SPA Canonical URL & Meta Tags Per Route (index.html + script.js)
+    - Problem: All routes (/services, /eyewear, /contact-lenses, /about, /faq,
+      /contact) currently serve the same index.html with a hardcoded
+      <link rel="canonical" href="https://visionopticalcenter.vercel.app/">.
+      This can cause Google to ignore subpages in sitemap.xml as duplicates.
+    - Fix 1 (Quick): Update script.js so route changes also dynamically update
+      <link rel="canonical">, <meta property="og:url">, and <meta property="og:title">.
+    - Fix 2 (Best for SEO): Pre-render or generate static HTML entry files
+      (e.g., services/index.html, eyewear/index.html, contact-lenses/index.html,
+      about/index.html, faq/index.html, contact/index.html) or use clean
+      per-route <title>, <meta description>, and <link rel="canonical"> at build time
+      so crawlers see unique metadata immediately without waiting for JS.
+
+[D] Add Missing Favicon & Apple Touch Icon (index.html <head>)
+    - Currently no <link rel="icon"> or <link rel="apple-touch-icon"> is set.
+    - Add a crisp SVG/PNG favicon (32x32, 180x180) so Google Search results
+      display your brand icon next to the site name.
+
+[E] Add FAQPage JSON-LD Schema (index.html)
+    - Mirror the Q&A pairs from the #faq section in structured FAQPage JSON-LD
+      to qualify for FAQ rich results in Google Search.
+
+[F] Sitemap & Robots Enhancements (sitemap.xml)
+    - Add <lastmod> dates to each <url> in sitemap.xml.
+    - Submit https://visionopticalcenter.vercel.app/sitemap.xml in Google Search
+      Console and Bing Webmaster Tools.
+
+
+3. ON-PAGE LOCAL KEYWORD & CONTENT OPTIMIZATION
+--------------------------------------------------------------------------------
+- Target Local Keywords Naturally in Headings & Copy:
+    * "Eye clinic in Madhyapur Thimi"
+    * "Optometrist in Bhaktapur"
+    * "Eye examination near Gatthaghar / Kaushaltar / Sanothimi / Bode"
+    * "Prescription glasses & progressive lenses in Bhaktapur"
+    * "Contact lenses in Madhyapur Thimi"
+- Location & Directions Section (Contact Page):
+    * Add clear walking/driving landmarks (e.g., "Located near [Landmark],
+      Madhyapur Thimi — 5 minutes from Gatthaghar / Kaushaltar").
+    * Keep the interactive Leaflet map and add a direct "Get Directions on
+      Google Maps" button linking to your GBP.
+- Image SEO:
+    * Keep descriptive alt attributes with service + location context where
+      natural (e.g., "Eye care clinic interior at Vision Optical Center in
+      Madhyapur Thimi").
+    * All main images are now optimized WebP (<220 KB), which boosts Core Web
+      Vitals (LCP) — a ranking factor for mobile search.
+
+
+4. OFF-PAGE & CITATIONS (NEPAL LOCAL DIRECTORIES)
+--------------------------------------------------------------------------------
+- List Vision Optical Center with identical NAP on:
+    * Google Business Profile (https://share.google/eGL0Oj2yDmDlIl2Y6)
+    * Facebook Page & Instagram (link both in JSON-LD sameAs and website footer)
+    * Local Nepal directories (Hamro Patro Business, Yellow Pages Nepal,
+      Bizness Nepal, Sajilo Sewa / local Bhaktapur listings)
+- Custom Domain Recommendation:
+    * When possible, connect a custom domain (e.g., visionopticalcenter.com.np
+      or visionopticalcenter.com) to Vercel and 301-redirect the .vercel.app
+      subdomain to it, updating canonicals, sitemap.xml, robots.txt, and GBP.
+
+
+5. PRIORITY ACTION ORDER
+--------------------------------------------------------------------------------
+1. Update JSON-LD in index.html (fix image URL, add GMB sameAs/hasMap, full
+   address, areaServed, and FAQPage schema).
+2. Add "Get Directions" / "Leave a Review" GMB link on Contact & Testimonials.
+3. Update script.js to sync canonical + og:url per route (or pre-render routes).
+4. Add favicon / apple-touch-icon in index.html.
+5. Verify site in Google Search Console and submit sitemap.xml.
+================================================================================
