@@ -745,11 +745,16 @@ p + p {
   overflow: hidden;
 }
 
+.split-visual--portrait {
+  aspect-ratio: 4 / 5;
+  max-height: 540px;
+}
+
 .split-visual img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 25%;
+  object-position: center 30%;
 }
 
 .split-content {
@@ -830,6 +835,11 @@ p + p {
   aspect-ratio: 4/3;
   object-fit: cover;
   object-position: center;
+  display: block;
+}
+
+.eyewear-img--portrait {
+  object-position: center 35%;
 }
 
 .eyewear-info {
@@ -1914,7 +1924,12 @@ footer {
 
   .hero-visual,
   .split-visual {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3;
+  }
+
+  .split-visual--portrait {
+    aspect-ratio: 4 / 4;
+    max-height: 400px;
   }
 
   .scroll-indicator {
@@ -2369,7 +2384,12 @@ footer {
   }
 
   .split-visual {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3;
+  }
+
+  .split-visual--portrait {
+    aspect-ratio: 4 / 4;
+    max-height: 400px;
   }
 
   .split-content .section-title {
