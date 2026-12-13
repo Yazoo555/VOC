@@ -2084,6 +2084,714 @@ footer {
   }
 }
 
+/* ============================================
+   MOBILE LAYOUT (single source of truth)
+   Every rule below lives inside a max-width query, so the desktop
+   layout (>=769px) is not affected by anything in this section.
+   ============================================ */
+
+@media (max-width: 768px) {
+
+  /* --- Tokens --- */
+  :root {
+    --section-gap: 52px;
+    --side-pad: 20px;
+    --grid-gap: 12px;
+    --header-to-content: 24px;
+    --card-pad-sm: 18px;
+    --card-pad-md: 20px;
+    --card-pad-lg: 20px;
+    --radius-lg: 20px;
+  }
+
+  html {
+    scroll-padding-top: 74px;
+  }
+
+  h1 {
+    font-size: clamp(32px, 9.5vw, 42px);
+  }
+
+  h2,
+  .section-title {
+    font-size: clamp(25px, 7vw, 31px);
+  }
+
+  h3 {
+    font-size: clamp(18px, 5vw, 21px);
+  }
+
+  p {
+    font-size: 15.5px;
+    line-height: 1.7;
+  }
+
+  /* --- Navigation --- */
+  .nav {
+    height: 60px;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+
+  .nav-logo {
+    font-size: 16px;
+    gap: 10px;
+  }
+
+  .nav-logo-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+
+  /* The closed drawer must not cast its shadow into the viewport edge. */
+  .mobile-nav:not(.open) {
+    box-shadow: none;
+  }
+
+  /* --- Section headers --- */
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    margin-bottom: 12px;
+  }
+
+  .section-sub {
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+
+  .section--tight-top {
+    padding-top: 16px;
+  }
+
+  /* --- Hero --- */
+  .hero {
+    min-height: 0;
+  }
+
+  .hero-inner {
+    padding: 86px var(--side-pad) 28px;
+    gap: 0;
+  }
+
+  .hero-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .hero-label::before {
+    width: 16px;
+  }
+
+  .hero-title {
+    font-size: clamp(34px, 10vw, 44px);
+    line-height: 1.06;
+    margin-bottom: 14px;
+  }
+
+  .hero-sub {
+    font-size: 15.5px;
+    line-height: 1.65;
+    margin-bottom: 24px;
+  }
+
+  .hero-btns {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .hero-btns .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-visual {
+    margin-top: 26px;
+    aspect-ratio: 4 / 3;
+    max-height: none;
+    order: 2;
+  }
+
+  .hero-visual img {
+    object-position: center 30%;
+  }
+
+  /* --- Stats bar --- */
+  .hero-stats-section {
+    padding: 26px 0 0;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .hero-stat {
+    min-width: 0;
+    max-width: none;
+    padding: 14px 6px 14px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    overflow: visible;
+  }
+
+  .hero-stat-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+
+  .hero-stat-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .hero-stat .num {
+    font-size: clamp(19px, 5.6vw, 24px);
+    margin-bottom: 2px;
+  }
+
+  .hero-stat .label {
+    font-size: 10.5px;
+    line-height: 1.25;
+    letter-spacing: 0;
+  }
+
+  /* --- One-column card grids --- */
+  .services-grid,
+  .services-page-grid,
+  .eyewear-grid,
+  .testimonials-grid,
+  .cl-types {
+    grid-template-columns: 1fr;
+    gap: var(--grid-gap);
+    margin-top: var(--header-to-content);
+  }
+
+  /* Service cards (home) */
+  .service-card {
+    padding: 20px;
+  }
+
+  .service-number {
+    font-size: 10px;
+    margin-bottom: 8px;
+  }
+
+  .service-title {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  .service-desc {
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .service-link {
+    font-size: 13.5px;
+  }
+
+  /* Service cards (services page): icon on top, text below */
+  .service-page-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+  }
+
+  .service-page-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    margin-bottom: 0;
+  }
+
+  .service-page-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .service-page-title {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .service-page-desc {
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .service-page-features {
+    gap: 4px;
+  }
+
+  .service-page-features li {
+    font-size: 13px;
+  }
+
+  .service-page-link {
+    font-size: 13.5px;
+    padding-top: 0;
+    margin-top: 14px;
+  }
+
+  /* --- Split (image + text) --- */
+  .split {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .split-visual {
+    aspect-ratio: 16 / 10;
+  }
+
+  .split-content .section-title {
+    margin-bottom: 10px;
+  }
+
+  .split-content p + p {
+    margin-top: 12px;
+  }
+
+  .features-list {
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  .feature-item {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .feature-title {
+    font-size: 15.5px;
+    margin-bottom: 4px;
+  }
+
+  .feature-desc {
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+
+  .inline-link {
+    margin-top: 20px;
+    font-size: 14px;
+  }
+
+  /* --- Eyewear --- */
+  .eyewear-img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .eyewear-info {
+    padding: 16px;
+  }
+
+  .eyewear-name {
+    font-size: 17px;
+  }
+
+  .eyewear-detail {
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .eyewear-link {
+    padding-top: 12px;
+    font-size: 13.5px;
+  }
+
+  .section-cta {
+    margin-top: 28px;
+  }
+
+  .section-cta .btn {
+    width: 100%;
+  }
+
+  /* --- Values (about) --- */
+  .values-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--grid-gap);
+    margin-top: var(--header-to-content);
+  }
+
+  .value-card {
+    padding: 18px 14px;
+  }
+
+  .value-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+
+  .value-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    margin-bottom: 12px;
+  }
+
+  .value-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .value-title {
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  .value-desc {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  /* --- Lens types (eyewear) --- */
+  .lens-types {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--grid-gap);
+    margin-top: var(--header-to-content);
+  }
+
+  .lens-card {
+    padding: 18px 14px;
+  }
+
+  .lens-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    margin-bottom: 12px;
+  }
+
+  .lens-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .lens-title {
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  .lens-desc {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  /* --- Contact lens cards --- */
+  .cl-card {
+    padding: 20px;
+  }
+
+  .cl-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    margin-bottom: 10px;
+  }
+
+  .cl-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .cl-title {
+    font-size: 17px;
+    margin-bottom: 6px;
+  }
+
+  .cl-desc {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* --- Lens care timeline --- */
+  .timeline-item {
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .timeline-item:not(:last-child)::before {
+    left: 19.5px;
+    top: 18px;
+    bottom: -38px;
+  }
+
+  .timeline-title {
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+
+  .timeline-desc {
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  /* --- Testimonials --- */
+  .testimonial-card {
+    padding: 20px;
+  }
+
+  .testimonial-quote-icon {
+    margin-bottom: 8px;
+  }
+
+  .testimonial-text {
+    font-size: 14.5px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+
+  .testimonial-author {
+    padding-top: 14px;
+  }
+
+  /* --- CTA band --- */
+  .cta {
+    padding: 52px 0;
+  }
+
+  .cta p {
+    margin-bottom: 26px;
+  }
+
+  .cta .btn {
+    width: 100%;
+  }
+
+  .cta-contact {
+    margin-top: 22px;
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+
+  /* --- Page heroes --- */
+  .page-hero {
+    padding: 84px 0 22px;
+  }
+
+  .page-hero .section-sub {
+    margin-top: 14px;
+  }
+
+  .page-hero .section-title {
+    margin-bottom: 0;
+  }
+
+  /* --- Mission block --- */
+  .mission {
+    padding: 22px 18px;
+    text-align: left;
+  }
+
+  .mission p {
+    margin: 0 0 22px;
+  }
+
+  .mission .page-cta-actions {
+    justify-content: flex-start;
+  }
+
+  /* --- FAQ --- */
+  .faq-q {
+    padding: 16px;
+    font-size: 15.5px;
+    gap: 14px;
+  }
+
+  .faq-a-inner {
+    padding: 16px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* --- Contact --- */
+  .contact-grid {
+    gap: 16px;
+    margin-top: var(--header-to-content);
+  }
+
+  .contact-form-card,
+  .contact-info-card {
+    padding: 20px;
+  }
+
+  .contact-form-title {
+    font-size: 19px;
+  }
+
+  .contact-form-sub {
+    margin-bottom: 18px;
+  }
+
+  .contact-info-item {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .contact-info-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+  }
+
+  .contact-info-val,
+  .hours-row {
+    font-size: 14px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    padding: 13px 14px;
+  }
+
+  .map-embed {
+    margin-top: 16px;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  /* --- CTA bars at the end of inner pages --- */
+  .page-cta-bar {
+    margin-top: 36px;
+    padding: 22px 18px;
+    gap: 10px;
+  }
+
+  .page-cta-bar h2 {
+    font-size: 21px;
+  }
+
+  .page-cta-bar p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .page-cta-actions {
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .page-cta-actions .btn {
+    flex: 1 1 100%;
+  }
+
+  /* --- Footer --- */
+  footer {
+    padding: 44px 0 24px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .footer-brand-desc {
+    max-width: none;
+    margin-top: 12px;
+  }
+
+  .footer-heading {
+    margin-bottom: 12px;
+  }
+
+  .footer-links {
+    gap: 0;
+  }
+
+  .footer-links a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .footer-bottom {
+    margin-top: 28px;
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  /* --- Touch comfort --- */
+  .btn {
+    min-height: 48px;
+    padding: 14px 22px;
+  }
+
+  .faq-q {
+    min-height: 48px;
+  }
+}
+
+/* --- Tablets in portrait: keep the hero image from getting too tall --- */
+@media (min-width: 481px) and (max-width: 768px) {
+  .hero-visual {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* --- Small phones: stack what is still side by side --- */
+@media (max-width: 420px) {
+  .values-grid,
+  .lens-types {
+    grid-template-columns: 1fr;
+  }
+
+  .value-card:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
+
+/* --- Very narrow phones: keep the stats readable --- */
+@media (max-width: 360px) {
+  :root {
+    --side-pad: 16px;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stat {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 12px;
+    text-align: left;
+    align-items: center;
+    padding: 12px 14px;
+  }
+
+  .hero-stat-icon {
+    grid-row: 1 / span 2;
+    margin-bottom: 0;
+  }
+
+  .hero-stat .num {
+    font-size: 20px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
